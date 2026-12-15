@@ -1,0 +1,39 @@
+PantryPal  /  User guide
+2026–2027 FBLA Coding & Programming
+Koreena Hickey, Emma Nguyen, and Sophia Tavakalian
+
+GET STARTED
+Double-click PantryPal.html in a recent desktop browser with JavaScript and local storage enabled. Keep the file in one location and use one browser profile. There is no installation, server or internet requirement. The same HTML file contains all the source needed to run.
+
+DEMO ACCOUNTS
+Choose Volunteer to try Maya Chen’s account. Click Match me, open Pantry Pack Day and sign up. Use your account menu to switch to the nonprofit manager demo. Open the Pantry Pack Day roster and look for Maya. After this signup, eight of the ten places should be filled. Check Past drives to update attendance and Reports to see the results.
+
+The two demos share fictional records until the page is reloaded. Reload or choose Data & settings → Restart demo to begin again. Demo records stay separate from accounts you create. The example drives are fictional and have no affiliation with the named venues.
+
+USING YOUR OWN ACCOUNTS
+Choose Create account. Use a different email for each account and a unique practice password of at least eight characters. Use the account menu to sign out, change a password or edit a profile. Refreshing signs you out. No email verification or password recovery service is connected.
+
+A nonprofit manager enters an organization name. Use Create drive to set a role, date, same-day hours, capacity and meeting instructions. Each manager sees only their own drives, rosters and reports. Use one shift per listing. Only future drives can be edited or deleted. Contact volunteers directly about changes.
+
+A volunteer chooses interests, days and hours. Opt in to appear in managers’ recruitment searches. The volunteer sees all upcoming drives created in this workspace. Search by venue or drive, filter by date and role, and select View shift. Signing up shares the name and email with that manager. Bookmarks do not reserve spots. Use My shifts to see history or cancel before a shift starts.
+
+Managers can add walk-in records without passwords through Volunteers. These are manager-owned records, separate from self-registered accounts. Use distinct emails. Only volunteers themselves can change their account profiles. In Roster, select Find volunteers to see candidates. Confirm agreement before adding anyone. Download invite creates text for you to share. Nothing is sent automatically.
+
+MATCHING AND REPORTS
+Match me excludes occupied, full, overlapping and started shifts. Shifts must fit the full availability window. A preferred role earns two points. The remaining share of capacity adds up to one more point. Earlier start time, title and volunteer name break ties. Manager searches also label candidates outside their normal hours.
+
+When a shift ends, mark Attended or Absent in Past drives → Attendance. Unmarked is neither. Save to update verified hours. Each attended shift earns the scheduled duration. Reports count unique volunteers, future openings, attendance among marked entries and verified hours. Date filters include both endpoints. Export the selected rows as CSV or print a report. The starting demo has 12 volunteers, 23 openings, 86% attendance and 26.5 service hours.
+
+STORAGE AND PRIVACY
+Use a trusted laptop and fictional information for demos. The browser stores data locally and the program separates views by role. Someone with device access can inspect or change local records. No server checks identity. Passwords are stored as salted PBKDF2 verifiers. Never reuse a real password.
+
+Different browsers, file locations and computers can have different data. Use one window. The first manager can export the entire workspace through Data & settings with a separate backup passphrase. Store the backup privately. Restore it on the sign-in screen of an empty workspace using the passphrase. The backup contains account verifiers and personal data. There is no automatic sync, merging or passphrase recovery. Clearing local storage can erase accounts. The earlier profile-only prototype has separate records and backups.
+
+ACCESSIBILITY AND TESTS
+Use Tab and Shift+Tab, Enter or Space, Escape to close dialogs and browser zoom to resize the interface. Help has searchable questions. Run checks exercises scheduling rules using temporary data. Account and backup tests are included in the GitHub project.
+
+SOURCE AND CREDITS
+GitHub project: https://github.com/lovetify/PantryPal
+Future Business Leaders of America. Coding & Programming, 2026–2027 Competitive Events Guidelines, updated August 2026, pp. 1–9. Project topic and rating criteria.
+Venice Local, https://github.com/lovetify/Venice-Local. Reference for the README structure and role-based experience.
+OpenAI ChatGPT (Codex), December 2026. Generated the initial application and helped implement the local accounts, interface, inline SVG artwork, fictional records, tests and documentation from the team’s concept, requirements and feedback. No external templates, fonts, photos, hosted libraries or API keys are needed.

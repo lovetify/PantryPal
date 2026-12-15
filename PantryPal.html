@@ -1,0 +1,1700 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PantryPal • Food drive volunteers</title>
+  <style id="style">
+/* PantryPal. System fonts and inline vectors keep the app self-contained. */
+:root {
+  --ink:#1d3a31; --green:#216549; --deep:#154c39; --muted:#556a63; --line:#dbe5df; --pale:#e6f6e9;
+  font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  color:var(--ink); background:#fbfcfa; color-scheme:light;
+}
+* {box-sizing:border-box}
+body,h1,h2,h3,p {margin:0}
+h1,h2,h3,.brand {font-family:"Avenir Next","Segoe UI",Arial,sans-serif; line-height:1.18; font-weight:700; letter-spacing:-.035em}
+h1 {font-size:clamp(30px,3.2vw,43px)}
+h2 {font-size:25px}
+h3 {font-size:20px; letter-spacing:-.023em}
+h1,h2,h3,p,td,.wrapText {overflow-wrap:anywhere}
+small {font-size:13px}
+.muted,small {color:var(--muted)}
+[hidden],.printOnly {display:none!important}
+.skip:not(:focus) {position:absolute; height:1px; width:1px; padding:0; clip-path:inset(50%); overflow:hidden}
+.skip:focus {position:fixed; top:8px; left:10px; background:white; z-index:5; padding:10px}
+:focus-visible {outline:3px solid #3269be; outline-offset:3px}
+main:focus {outline:0}
+button,select,input {font:inherit; color:inherit}
+button,select,summary,input[type=checkbox] {cursor:pointer}
+button {display:inline-flex;align-items:center;justify-content:center;gap:8px;background:none;padding:0;border:0;font-size:14px;font-weight:600;line-height:1.3}
+button:disabled {cursor:default; opacity:.55}
+.icon {flex-shrink:0; vertical-align:middle}
+.wrap {width:min(1140px,91%); margin-inline:auto}
+.row,.between,.line,.actions,.tags {display:flex; align-items:center; gap:12px; flex-wrap:wrap}
+.between {justify-content:space-between}
+.line {flex-wrap:nowrap; gap:8px; min-width:0}
+.stack {display:grid; grid-template-columns:minmax(0,1fr); gap:15px; min-width:0}
+.actions {justify-content:flex-end; margin-top:20px; gap:10px}
+.btn,.outline,.danger {min-height:42px; padding:11px 18px; border-radius:11px; border:1px solid transparent}
+.btn {background:var(--green); color:white}
+.btn:hover {background:var(--deep)}
+.outline {border-color:#cfddd4; background:white}
+.danger {background:#fff3f5; color:#a02f43; border-color:#efcfd5}
+.danger:hover {background:#ffdee5}
+.link {color:var(--green); padding:6px 0}
+.link:hover {text-decoration:underline}
+.round {width:37px; height:37px; border-radius:50%; background:white; flex-shrink:0}
+.outline:hover,.round:hover,.account:hover,.tabs button:hover,.navItem:hover {background:#edf5ef}
+.tag,.count {border-radius:30px;font-size:12px;letter-spacing:0;color:#225f46;background:var(--pale);padding:4px 10px;font-weight:650;display:inline-flex;align-items:center;width:max-content}
+.count {min-width:26px; height:26px; padding:0 8px; justify-content:center; font-size:14px}
+.tag.pink {background:#ffebf0; color:#96394f}
+.tag.blue {background:#e7f1ff; color:#344f7a}
+.box,.panel,.card,.tablebox {background:white; border:1px solid var(--line); border-radius:17px; min-width:0}
+.box {padding:16px 18px}
+.panel {padding:22px}
+.info {background:#f0f7f2; color:#385947; padding:14px 16px; font-size:14px; border-radius:12px}
+.warning,.error,#warning {background:#fff0ee;color:#892337;padding:12px 14px;border-radius:10px;font-size:14px}
+#warning {margin-top:12px}
+.error:empty,#notice:empty {display:none}
+#notice {position:fixed;z-index:5;bottom:24px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;background:#163f32;color:white;font-size:15px;font-weight:550;border-radius:13px;padding:13px 20px;box-shadow:0 4px 16px #1c493125;pointer-events:none}
+header {background:white;border-bottom:1px solid var(--line)}
+#top {display:flex;min-height:76px;align-items:center;justify-content:space-between;gap:20px}
+.brand {font-size:26px;color:#19563e;gap:8px;letter-spacing:-1.1px;font-weight:800}
+.brand svg {width:39px;height:43px}
+nav {display:flex;align-items:center;gap:7px}
+.navItem,.tabs button {border-radius:11px;color:#4d625b;padding:12px 16px;font-size:15px;white-space:nowrap}
+.navItem[aria-current],.tabs button[aria-pressed=true] {background:#dff4e6;color:#175a40}
+.account {border-radius:25px;padding:4px 7px 4px 4px;max-width:190px;gap:9px;order:2}
+.account .cut {white-space:nowrap;text-overflow:ellipsis;overflow:hidden;min-width:0}
+.avatar {width:36px;height:36px;border-radius:50%;display:inline-grid;place-items:center;background:#ffdce5;color:#79334d;font-size:13px;font-weight:700;flex-shrink:0}
+#tools {gap:15px}
+#tools:before {content:"";width:1px;height:25px;background:var(--line);order:1}
+main {min-height:380px;padding-top:28px}
+footer {margin-top:40px;padding:20px 0 28px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+footer button {font-size:13px}
+
+/* Browsing and booking */
+.hero {background:#def6df;position:relative;overflow:hidden;min-height:206px;display:flex;align-items:center;border-radius:23px;isolation:isolate}
+.bannerArt {height:auto;width:55%;position:absolute;right:0;bottom:0;max-height:100%;z-index:-1}
+.intro {padding:27px 38px}
+.intro p {font-size:16px;color:#3b5d4c;margin:7px 0 19px}
+.intro h1 {color:#174b37;font-size:clamp(34px,3.6vw,46px);letter-spacing:-.038em}
+.intro .btn {font-size:15px;padding-inline:20px;min-height:44px;border-radius:12px}
+.browseBar {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:30px 0 19px;gap:15px}
+.browseBar h2 {font-size:25px;gap:10px}
+.filters {display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.control {position:relative;display:flex;align-items:center;min-width:0}
+.control .icon {position:absolute;left:14px;pointer-events:none;color:#587168}
+.control .icon:last-child {left:auto;right:12px;color:var(--ink)}
+.control input {width:255px;padding-left:41px}
+.control select {width:auto;padding:0 35px 0 39px;appearance:none;font-weight:550}
+.control input,.control select {height:43px;font-size:14px;border-color:#d6e1da}
+.grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:23px 22px}
+.card {border-radius:19px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 3px 7px #25433505}
+.card:hover {border-color:#b7d0bf;box-shadow:0 5px 15px #2347330a}
+.cover {position:relative;height:clamp(118px,10vw,143px);display:flex;align-items:center;justify-content:center}
+.cover.c0,.cover.c5 {background:#ffe1e9}
+.cover.c1,.cover.c3 {background:#dceeff}
+.cover.c2,.cover.c4 {background:#dff4df}
+.cardArt {height:100%;width:82%;max-width:100%}
+.dateTile {display:grid;text-align:center;line-height:1.1;gap:2px;position:absolute;left:15px;top:15px;background:#fffffff7;border-radius:12px;padding:8px 6px;box-shadow:0 2px 5px #2538300a;width:51px}
+.dateTile span {font-size:11px;font-weight:750;letter-spacing:.7px;color:var(--green)}
+.dateTile b {font-size:21px;font-weight:750;letter-spacing:-.6px}
+.save {position:absolute;top:15px;right:15px;width:34px;height:34px;color:#274839}
+.save[aria-pressed=true] {background:var(--green);color:white}
+.cardBody {padding:18px 20px 19px;display:flex;flex-direction:column;flex:1}
+.cardBody h3 {font-size:21px;margin-bottom:12px}
+.meta {font-size:14px;color:#52645d;display:flex;flex-direction:column;gap:7px;margin-bottom:17px}
+.meta .line {gap:9px;overflow-wrap:anywhere}
+.meta svg {color:#59786b}
+.cardBottom {display:flex;gap:12px;margin-top:auto;align-items:center;justify-content:space-between;padding-top:15px;border-top:1px solid #e8ede9}
+.capacity {width:45%;max-width:132px;display:grid;gap:7px;font-size:13px;font-weight:600;color:#375f4d}
+.track {display:block;border-radius:10px;height:6px;overflow:hidden;background:#e6efea}
+.track i {display:block;height:100%;border-radius:10px;background:#72bf91}
+.cardBottom .btn {min-height:38px;padding:9px 14px;border-radius:10px;white-space:nowrap;font-size:14px}
+.empty {padding:45px 14px;text-align:center;background:white;border:1px dashed #c5dacf;border-radius:16px;display:grid;gap:12px;justify-items:center;grid-column:1/-1}
+.empty p {max-width:500px;color:var(--muted);font-size:15px}
+.empty>.icon {color:var(--green)}
+
+/* Organizer, personal history and reports */
+.pageHead {margin:6px 0 26px}
+.pageHead p {margin-top:7px;color:var(--muted)}
+.tabs {display:flex;gap:6px;flex-wrap:wrap}
+.tabs button {font-size:14px;padding:10px 14px}
+.toolbar {margin-bottom:20px}
+.tablebox {overflow:auto}
+table {width:100%;border-collapse:collapse;text-align:left;font-size:14px;font-variant-numeric:tabular-nums}
+th,td {padding:16px 15px;vertical-align:middle;border-bottom:1px solid #e8eee9}
+tr:last-child td {border-bottom:none}
+th {background:#f0f7f2;font-size:13px;color:#436352;white-space:nowrap}
+td {overflow-wrap:break-word;max-width:290px}
+td strong {display:block;font-size:15px;margin-bottom:2px}
+td small {display:block}
+td:last-child .btn,td:last-child .outline {min-height:36px;padding:8px 12px}
+td .track {margin-top:6px;width:90px}
+.stats {display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat {padding:18px 20px;border-radius:15px;font-size:14px;font-weight:550;background:#dff4e1}
+.stat:nth-child(2) {background:#ddecff}
+.stat:nth-child(3) {background:#ffe1e8}
+.stat:nth-child(4) {background:#fff0cb}
+.stat strong {display:block;font-size:30px;letter-spacing:-.8px;font-variant-numeric:tabular-nums}
+.reportControl {align-items:end;margin-bottom:20px}
+.reportControl label {flex:1;min-width:145px}
+.reportControl select {max-width:100%}
+.printNote {font-size:14px;color:var(--muted)}
+
+/* Forms and dialogs */
+label,legend {font-weight:600;font-size:14px}
+label {display:grid;gap:6px;min-width:0}
+fieldset {border:0;padding:0;margin:0;min-width:0}
+legend {margin-bottom:8px;padding:0}
+input,select {width:100%;min-width:0;border:1px solid #c8d7cf;border-radius:10px;background:white;padding:10px 12px;font-size:15px;font-weight:400;height:44px}
+input::placeholder {color:#687b73;opacity:1}
+input[type=checkbox] {width:17px;height:17px;padding:0;margin:0;accent-color:var(--green)}
+.check {font-weight:500;display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+.checks {display:flex;gap:10px 14px;flex-wrap:wrap}
+.pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+dialog {color:var(--ink);background:#fff;border:0;border-radius:21px;padding:26px;width:min(525px,94vw);max-height:90dvh;box-shadow:0 20px 70px #0c261f35}
+dialog.wide {width:min(720px,94vw)}
+dialog::backdrop {background:#122d2566;backdrop-filter:blur(3px)}
+body:has(dialog[open]) {overflow:hidden}
+dialog .title {align-items:flex-start;justify-content:space-between;margin-bottom:19px}
+dialog .title h2 {padding-top:3px}
+dialog .round {background:#f1f6f2;width:33px;height:33px}
+dialog .round:hover {background:#dfede3}
+dialog .meta {font-size:15px;margin:0}
+dialog p {font-size:15px;line-height:1.55}
+dialog .box {padding:13px 15px;border-radius:13px}
+dialog .box small {display:block;overflow-wrap:anywhere}
+dialog h3 {font-size:17px}
+dialog .list {gap:10px}
+dialog .compact {padding:8px 12px;min-height:36px}
+dialog .item {flex:1;min-width:130px;overflow-wrap:anywhere}
+dialog .item small {display:block;margin-top:3px}
+select.status {width:auto;font-size:14px}
+details {border-bottom:1px solid var(--line);padding:11px 0}
+summary {font-weight:600;font-size:15px}
+details p {margin-top:6px;color:var(--muted)}
+.readme {white-space:pre-wrap;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+@media(max-width:1130px) {
+  #top {gap:10px}
+  .navItem {padding:12px 10px;font-size:14px;gap:6px}
+  #tools {gap:7px}
+  .grid {gap:17px}
+  .cardBody {padding:16px}
+  .intro {padding-inline:29px}
+  .bannerArt {right:-4%;width:58%}
+  .cover {height:123px}
+  .cardBottom .btn {padding-inline:10px}
+  .control input {width:220px}
+}
+@media(max-width:975px) {
+  .grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .account {max-width:110px}
+  .account .cut,#tools:before {display:none}
+  .intro p {max-width:345px}
+  .bannerArt {width:58%}
+  .cover {height:140px}
+  #tools {gap:4px}
+  .stat {padding:14px}
+  .brand {font-size:23px}
+  .navItem {padding:10px 8px}
+  nav {gap:2px}
+}
+@media(max-width:820px) {
+  #top {flex-wrap:wrap;padding:10px 0;gap:10px}
+  nav {order:3;width:100%;justify-content:space-between}
+  .navItem {flex:1;padding:10px 5px}
+  .account {max-width:180px}
+  .account .cut {display:block}
+  main {padding-top:18px}
+  .bannerArt {right:-7%}
+  .intro p {max-width:285px;font-size:15px}
+  .intro {padding:24px}
+  .stats {grid-template-columns:repeat(2,1fr)}
+  .filters,.control:first-child {flex:1 1 auto}
+  .control input {width:100%}
+  .dateTile {left:10px;top:10px;width:44px}
+  .save {right:10px;top:10px}
+  .cardArt {width:79%}
+  .cover {height:120px}
+}
+@media(max-width:650px) {
+  .grid {grid-template-columns:1fr}
+  .wrap {width:92%}
+  .hero {min-height:0;display:block}
+  .intro {padding:22px 20px 0}
+  .intro p {max-width:365px;margin-bottom:14px}
+  .intro .btn {min-height:40px;padding:10px 15px;font-size:14px}
+  .bannerArt {position:relative;display:block;width:100%;max-width:405px;height:auto;margin:-33px 0 0 auto;right:-8%}
+  .navItem {flex-direction:column;gap:5px;font-size:12px;padding:9px 3px}
+  .account {max-width:145px}
+  .brand {font-size:22px}
+  .brand svg {width:32px}
+  .cover {height:145px}
+  .cardBody {padding:18px}
+  .browseBar {margin:22px 0 15px}
+  .browseBar h2 {font-size:23px}
+  .filters .control {flex:1}
+  .filters .control:first-child {flex-basis:100%}
+  .control select {width:100%;padding-left:34px;padding-right:22px;font-size:13px}
+  .control .icon {left:10px}
+  .control .icon:last-child {right:8px}
+  .tabs button {padding:10px}
+  .pageHead {margin-bottom:16px}
+  .reportControl label {min-width:120px}
+  dialog {padding:19px}
+  dialog h2 {font-size:22px}
+  .pair {gap:9px}
+  .panel {padding:14px}
+  input,select {padding:9px}
+  th,td {padding:12px}
+}
+@media(max-width:365px) {
+  .account .cut {display:none}
+  .pair {grid-template-columns:1fr}
+  .bannerArt {margin-top:-10px}
+  .filters .control {min-width:100%}
+}
+@media print {
+  @page {margin:14mm;size:landscape}
+  header,footer,.skip,#warning,#notice,dialog,.reportControl,.toolbar,.pageHead button {display:none!important}
+  body,:root,.wrap,main {width:100%;background:white;margin:0;padding:0}
+  .printOnly {display:block!important}
+  .tablebox {overflow:visible;border-radius:0}
+  .stats {grid-template-columns:repeat(4,1fr)}
+  .stat {border:1px solid var(--line);padding:9px}
+  tr,.stat {break-inside:avoid}
+  th,td {padding:8px;font-size:10pt}
+  h1 {font-size:24pt}
+  .pageHead {margin-bottom:8px}
+}
+#modalTitle:focus {outline:0}
+.bannerArt {object-fit:contain;object-position:right bottom}
+@media(min-width:1120px) {.bannerArt{width:auto;height:100%}}
+@media(min-width:821px) and (max-width:890px) {.navItem {font-size:13px;padding-inline:6px}}
+@media(min-width:821px) and (max-width:975px) {.filters {flex:1}.filters .control:first-child {flex:1}.filters input {width:100%}}
+@media(max-width:740px) {.tablebox table {min-width:670px}}
+
+/* Account screens share the food drive card palette. */
+.welcome {
+  display:grid;grid-template-columns:1.04fr 1fr;
+  max-width:1010px;margin:12px auto 0;overflow:hidden;
+  background:white;border-radius:26px;border:1px solid var(--line);
+  box-shadow:0 10px 40px #18453508
+}
+.welcomeArt {
+  background:#def6df;display:flex;flex-direction:column;
+  justify-content:space-between;overflow:hidden;min-width:0
+}
+.welcomeArt>div {padding:clamp(32px,4vw,58px) 9% 22px}
+.welcomeArt h1 {color:#174b37;font-size:clamp(35px,4vw,53px);letter-spacing:-.05em;line-height:1.08}
+.welcomeArt p {color:#385c4a;margin-top:17px;max-width:370px;font-size:17px;line-height:1.55}
+.welcomeArt .bannerArt {position:static;align-self:center;width:136%;height:auto;max-width:none;max-height:none;z-index:auto;margin:10px 0 0 -8%}
+.gate {padding:36px clamp(22px,3.4vw,48px);align-self:center;min-width:0}
+.gate h2 {font-size:30px;color:var(--deep)}
+.gate>p {margin:7px 0 22px;font-size:15px}
+.gate form {gap:14px}
+.gateSwitch {margin-top:12px;font-size:14px;text-align:center;color:var(--muted)}
+.tryDemo {border-top:1px solid var(--line);padding-top:19px;margin-top:19px;display:grid;gap:4px}
+.tryDemo .pair {margin-top:8px}
+.tryDemo .outline {padding:10px 6px;font-size:13px;color:#194830}
+.tryDemo .outline:first-child {background:#ffe9ef;border-color:#ffd3df;color:#74324c}
+.tryDemo .outline:last-child {background:#e4efff;border-color:#cde0fc;color:#284974}
+.tryDemo button:hover {box-shadow:0 0 0 2px #a3b7ac}
+.choice {display:grid;grid-template-columns:1fr 1.35fr;gap:8px}
+.choice label {position:relative;cursor:pointer}
+.choice input {position:absolute;width:1px;height:1px;opacity:0}
+.choice span {display:flex;align-items:center;justify-content:center;border:1px solid #c8d7cf;border-radius:11px;gap:6px;font-size:13px;padding:12px 5px;height:100%}
+.choice input:checked+span {border-color:#216549;background:#dff4e6;color:#174b37;box-shadow:inset 0 0 0 1px #216549}
+.choice input:focus-visible+span {outline:3px solid #3269be;outline-offset:3px}
+.consent {font-size:13px;align-items:flex-start;gap:9px;line-height:1.5}
+.consent input {flex:none;margin-top:2px}
+.who {display:grid;text-align:left;gap:2px;min-width:0}
+.who small {font-weight:450;font-size:12px}
+.account {max-width:225px}
+.gate .btn {font-size:15px}
+button:disabled {cursor:wait}
+@media(max-width:975px) {
+  .account .cut {display:block}
+  .gate {padding:28px 22px}
+  .welcome {grid-template-columns:1fr 1.2fr}
+}
+@media(max-width:780px) {
+  .welcome {max-width:510px;grid-template-columns:1fr;margin-top:2px}
+  .welcomeArt {max-height:133px;display:block;position:relative}
+  .welcomeArt .bannerArt {position:relative;left:0;top:0;display:block;margin:0 auto;width:100%;height:130px}
+  .welcomeArt>div {display:none}
+  #top {min-height:64px}
+  .gate h2 {font-size:26px}
+}
+@media(max-width:520px) {
+  .who {display:none}
+  .gate {padding:22px 18px}
+  .welcomeArt {max-height:110px}
+  .welcomeArt .bannerArt {height:108px}
+  .choice {grid-template-columns:1fr}
+  .tryDemo .pair {grid-template-columns:1fr}
+  #tools {gap:0}
+  .brand {font-size:21px}
+}
+  </style>
+</head>
+<body>
+<template id="layout">
+  <a href="#main" class="skip">Skip to content</a>
+  <header><div id="top" class="wrap"></div></header>
+  <div id="warning" class="wrap" role="alert" hidden></div>
+  <main id="main" class="wrap" tabindex="-1"></main>
+  <footer class="wrap" id="foot"></footer>
+  <dialog id="modal" aria-labelledby="modalTitle"></dialog>
+  <div id="notice" role="status" aria-live="polite"></div>
+</template>
+<noscript>Enable JavaScript in a current browser to run PantryPal.</noscript>
+<div hidden id="guide">PantryPal  /  User guide
+2026–2027 FBLA Coding &amp; Programming
+Koreena Hickey, Emma Nguyen, and Sophia Tavakalian
+
+GET STARTED
+Double-click PantryPal.html in a recent desktop browser with JavaScript and local storage enabled. Keep the file in one location and use one browser profile. There is no installation, server or internet requirement. The same HTML file contains all the source needed to run.
+
+DEMO ACCOUNTS
+Choose Volunteer to try Maya Chen’s account. Click Match me, open Pantry Pack Day and sign up. Use your account menu to switch to the nonprofit manager demo. Open the Pantry Pack Day roster and look for Maya. After this signup, eight of the ten places should be filled. Check Past drives to update attendance and Reports to see the results.
+
+The two demos share fictional records until the page is reloaded. Reload or choose Data &amp; settings → Restart demo to begin again. Demo records stay separate from accounts you create. The example drives are fictional and have no affiliation with the named venues.
+
+USING YOUR OWN ACCOUNTS
+Choose Create account. Use a different email for each account and a unique practice password of at least eight characters. Use the account menu to sign out, change a password or edit a profile. Refreshing signs you out. No email verification or password recovery service is connected.
+
+A nonprofit manager enters an organization name. Use Create drive to set a role, date, same-day hours, capacity and meeting instructions. Each manager sees only their own drives, rosters and reports. Use one shift per listing. Only future drives can be edited or deleted. Contact volunteers directly about changes.
+
+A volunteer chooses interests, days and hours. Opt in to appear in managers’ recruitment searches. The volunteer sees all upcoming drives created in this workspace. Search by venue or drive, filter by date and role, and select View shift. Signing up shares the name and email with that manager. Bookmarks do not reserve spots. Use My shifts to see history or cancel before a shift starts.
+
+Managers can add walk-in records without passwords through Volunteers. These are manager-owned records, separate from self-registered accounts. Use distinct emails. Only volunteers themselves can change their account profiles. In Roster, select Find volunteers to see candidates. Confirm agreement before adding anyone. Download invite creates text for you to share. Nothing is sent automatically.
+
+MATCHING AND REPORTS
+Match me excludes occupied, full, overlapping and started shifts. Shifts must fit the full availability window. A preferred role earns two points. The remaining share of capacity adds up to one more point. Earlier start time, title and volunteer name break ties. Manager searches also label candidates outside their normal hours.
+
+When a shift ends, mark Attended or Absent in Past drives → Attendance. Unmarked is neither. Save to update verified hours. Each attended shift earns the scheduled duration. Reports count unique volunteers, future openings, attendance among marked entries and verified hours. Date filters include both endpoints. Export the selected rows as CSV or print a report. The starting demo has 12 volunteers, 23 openings, 86% attendance and 26.5 service hours.
+
+STORAGE AND PRIVACY
+Use a trusted laptop and fictional information for demos. The browser stores data locally and the program separates views by role. Someone with device access can inspect or change local records. No server checks identity. Passwords are stored as salted PBKDF2 verifiers. Never reuse a real password.
+
+Different browsers, file locations and computers can have different data. Use one window. The first manager can export the entire workspace through Data &amp; settings with a separate backup passphrase. Store the backup privately. Restore it on the sign-in screen of an empty workspace using the passphrase. The backup contains account verifiers and personal data. There is no automatic sync, merging or passphrase recovery. Clearing local storage can erase accounts. The earlier profile-only prototype has separate records and backups.
+
+ACCESSIBILITY AND TESTS
+Use Tab and Shift+Tab, Enter or Space, Escape to close dialogs and browser zoom to resize the interface. Help has searchable questions. Run checks exercises scheduling rules using temporary data. Account and backup tests are included in the GitHub project.
+
+SOURCE AND CREDITS
+GitHub project: https://github.com/lovetify/PantryPal
+Future Business Leaders of America. Coding &amp; Programming, 2026–2027 Competitive Events Guidelines, updated August 2026, pp. 1–9. Project topic and rating criteria.
+Venice Local, https://github.com/lovetify/Venice-Local. Reference for the README structure and role-based experience.
+OpenAI ChatGPT (Codex), December 2026. Generated the initial application and helped implement the local accounts, interface, inline SVG artwork, fictional records, tests and documentation from the team’s concept, requirements and feedback. No external templates, fonts, photos, hosted libraries or API keys are needed.</div>
+<script id="program">
+document.body.append(document.getElementById("layout").content.cloneNode(true));
+/* PantryPal scheduling rules. All dates and times use the laptop's local
+   calendar. Functions accept a reference time so tests can use fixed dates. */
+const Planner = (() => {
+  const roles=["Packing","Collecting","Sorting","Distribution"];
+  const days=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  const pad=n=>String(n).padStart(2,"0");
+  const dateKey=d=>[d.getFullYear(),pad(d.getMonth()+1),pad(d.getDate())].join("-");
+  const at=(date,time="12:00")=>new Date(date+"T"+time+":00");
+  function offset(count,base=new Date()) {
+    const date=new Date(base);
+    date.setDate(date.getDate()+count);
+    return dateKey(date);
+  }
+  const minutes=t=>Number(t.slice(0,2))*60+Number(t.slice(3));
+  const duration=d=>minutes(d.end)-minutes(d.start);
+  const byTime=(a,b)=>(a.date+a.start).localeCompare(b.date+b.start)||a.title.localeCompare(b.title);
+  const started=(d,now=new Date())=>at(d.date,d.start)<=now;
+  const ended=(d,now=new Date())=>at(d.date,d.end)<=now;
+  // Endpoints may touch, allowing consecutive shifts on the same day.
+  const overlaps=(a,b)=>a.date===b.date && a.start<b.end && b.start<a.end;
+  const booking=(d,id)=>d.roster.find(r=>r.personId===id);
+  const spots=d=>d.capacity-d.roster.length;
+  const validTime=t=>typeof t==="string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(t);
+  const validDate=v=>typeof v==="string" && /^\d{4}-\d\d-\d\d$/.test(v) && v.slice(0,4)>="1900" && dateKey(at(v))===v;
+  const validText=(v,max,min=1)=>typeof v==="string" && v===v.trim() && v.length>=min && v.length<=max && !/[\x00-\x1f]/.test(v);
+  const validId=id=>typeof id==="string" && /^[a-zA-Z0-9_-]{1,80}$/.test(id);
+  const unique=items=>new Set(items).size===items.length;
+
+  function personError(p,people) {
+    if (!validText(p.name,55) || !/\p{L}/u.test(p.name)) return "Enter a name with at least one letter.";
+    if (!validText(p.email,120) || !/^[^@\s.]+(?:\.[^@\s.]+)*@[^@\s.]+(?:\.[^@\s.]+)+$/.test(p.email))
+      return "Use an email address like maya@example.org.";
+    if (people.some(x=>x.id!==p.id && x.email.toLowerCase()===p.email.toLowerCase()))
+      return "This email belongs to an existing volunteer. Use their profile instead.";
+    if (!Array.isArray(p.days)||!p.days.length||!unique(p.days)||p.days.some(day=>!Number.isInteger(day)||day<0||day>6))
+      return "Choose at least one available day.";
+    if (!validTime(p.from)||!validTime(p.to)||p.to<=p.from) return "Availability must end after it begins on the same day.";
+    if (!Array.isArray(p.roles)||!p.roles.length||!unique(p.roles)||p.roles.some(r=>!roles.includes(r)))
+      return "Choose at least one role.";
+    return "";
+  }
+  function driveError(d,drives,editing=true,now=new Date()) {
+    if (!validText(d.title,60,2)||!validText(d.place,85,2)) return "Enter a name and location with at least two characters each.";
+    if (!validText(d.notes,300,0)) return "Use up to 300 characters for instructions.";
+    if (!roles.includes(d.role)) return "Choose a volunteer role.";
+    if (!validDate(d.date)||!validTime(d.start)||!validTime(d.end)) return "Enter a valid date and times.";
+    if (d.end<=d.start) return "End time must be after start time on the same day.";
+    const localTime=t=>at(d.date,t).getHours()*60+at(d.date,t).getMinutes();
+    if ([d.start,d.end].some(t=>localTime(t)!==minutes(t))) return "Choose a time outside the clock change.";
+    if (editing && started(d,now)) return "Choose a future start time.";
+    if (!Number.isInteger(d.capacity)||d.capacity<1||d.capacity>500) return "Enter a whole number between 1 and 500.";
+    if (spots(d)<0) return "Capacity cannot be lower than the current signup count.";
+    for (const other of drives) {
+      if (other.id===d.id||!overlaps(d,other)) continue;
+      if (other.title.toLowerCase()===d.title.toLowerCase()&&other.place.toLowerCase()===d.place.toLowerCase()&&other.role===d.role)
+        return "A matching drive already runs at this place and time.";
+      if (d.roster.some(r=>booking(other,r.personId))) return "A volunteer on this roster has a conflict with "+other.title+".";
+    }
+    return "";
+  }
+  function signupError(d,id,drives,now=new Date()) {
+    if (started(d,now)) return "Signups close when the shift starts.";
+    if (booking(d,id)) return "Already on this roster.";
+    if (spots(d)<=0) return "This shift is full.";
+    const conflict=drives.find(x=>overlaps(d,x)&&booking(x,id));
+    return conflict?"Schedule conflict with "+conflict.title+".":"";
+  }
+  // A two-point preference bonus outweighs any staffing fraction (0 to 1).
+  // This one function ranks either drives for a person or people for a drive.
+  function rankedMatches(drives,people,allDrives,now=new Date()) {
+    const matches=[];
+    for (const drive of drives) for (const person of people) {
+      if (signupError(drive,person.id,allDrives,now)) continue;
+      if (!person.days.includes(at(drive.date).getDay())||person.from>drive.start||person.to<drive.end) continue;
+      const favorite=person.roles.includes(drive.role);
+      matches.push({drive,person,favorite,score:(favorite?2:0)+spots(drive)/drive.capacity});
+    }
+    return matches.sort((a,b)=>b.score-a.score||byTime(a.drive,b.drive)||a.person.name.localeCompare(b.person.name));
+  }
+
+  // Aggregate exact minutes only for attended shifts. Preserve a separate
+  // unmarked count and use a Map to count each participating volunteer once.
+  function report(data,filters,now=new Date()) {
+    const drives=data.drives.filter(d=>(!filters.from||d.date>=filters.from)&&(!filters.to||d.date<=filters.to)
+      &&(!filters.role||d.role===filters.role)&&(!filters.id||d.id===filters.id)).sort(byTime);
+    const people=new Map();
+    const total={capacity:0,signed:0,open:0,present:0,absent:0,pending:0,minutes:0};
+    const rows=drives.map(drive=>{
+      const row={drive,signed:drive.roster.length,present:0,absent:0,pending:0,minutes:0,
+        open:started(drive,now)?0:spots(drive),capacity:drive.capacity};
+      for (const entry of drive.roster) {
+        const id=entry.personId;
+        if (!people.has(id)) people.set(id,{id,signed:0,present:0,absent:0,pending:0,minutes:0});
+        const person=people.get(id);
+        person.signed++;
+        if (!ended(drive,now)) continue;
+        row[entry.status]++;
+        person[entry.status]++;
+        if (entry.status==="present") {
+          row.minutes+=duration(drive);
+          person.minutes+=duration(drive);
+        }
+      }
+      for (const k of Object.keys(total)) total[k]+=row[k];
+      return row;
+    });
+    return {rows,people:[...people.values()],total};
+  }
+  // Validate both saved sessions and incoming backup files before any mutation.
+  function validate(data,now=new Date()) {
+    const invalid=()=>{throw Error("Invalid PantryPal backup.");};
+    if (!data||data.version!==1||typeof data.demo!=="boolean"||!Array.isArray(data.people)||!Array.isArray(data.drives)) invalid();
+    const ids=data.people.map(p=>p.id), driveIds=data.drives.map(d=>d.id);
+    if (![...ids,...driveIds].every(validId)||!unique(ids)||!unique(driveIds)
+      ||(ids.length?!ids.includes(data.current):data.current!=="")) invalid();
+    for (const p of data.people) {
+      if (personError(p,data.people)||!Array.isArray(p.saved)||!unique(p.saved)||p.saved.some(id=>!driveIds.includes(id))) invalid();
+    }
+    for (const d of data.drives) {
+      if (!Array.isArray(d.roster)||!unique(d.roster.map(r=>r.personId))) invalid();
+      for (const r of d.roster) {
+        if (!ids.includes(r.personId)||!["present","absent","pending"].includes(r.status)
+          ||(r.status!=="pending"&&!ended(d,now))) invalid();
+      }
+    }
+    for (const d of data.drives) if (driveError(d,data.drives,false,now)) invalid();
+    return data;
+  }
+  const blank=()=>({version:1,demo:false,current:"",people:[],drives:[]});
+  function samples(base=new Date()) {
+    const names=["Maya Chen","Eli Brooks","Noah Wilson","Ava Flores","Sofia Reyes","Amir Malik",
+      "Ivy Ross","Owen Park","Lucas Dean","Grace Bell","Sam Ellis","June Rivera"];
+    const people=names.map((name,i)=>({
+      id:"v"+i,name,email:name.toLowerCase().replace(" ",".")+"@example.org",
+      roles:i?[roles[i%4],roles[(i+1)%4]]:["Packing","Sorting"],
+      days:i%3||!i?[0,1,2,3,4,5,6]:[0,5,6],from:"07:00",to:i%2?"14:00":"20:00",saved:[]
+    }));
+    function shift(id,title,place,day,start,end,role,capacity,roster,notes) {
+      return {id,title,place,date:offset(day,base),start,end,role,capacity,notes,
+        roster:roster.map((index,i)=>({personId:"v"+index,status:day>0?"pending":(i===3?"absent":"present")}))};
+    }
+    const drives=[
+      shift("d1","Pantry Pack Day","Venice Community Center",2,"09:00","11:00","Packing",10,[1,2,3,4,5,6,7],
+        "Meet at the side entrance. Pair up to pack groceries into family bags and check each bag against the list."),
+      shift("d2","Canned Food Drive","Venice High School",4,"13:00","16:00","Collecting",12,[2,3,4,5,6],
+        "Check in at the gym lobby. Greet donors, collect canned food and count donations by type."),
+      shift("d3","Fresh Produce Sort","Seaside Food Pantry",5,"10:00","12:00","Sorting",8,[1,3,4,5,9,11],
+        "Meet in the sorting room to group fresh fruit and vegetables by type and fill produce boxes."),
+      shift("d4","Family Food Pickup","Laurel Community Hall",7,"15:00","17:00","Distribution",8,[0,1,4,7,10],
+        "Meet by the front desk. Help families collect packed grocery bags and restock the pickup tables."),
+      shift("d5","Breakfast Bag Brigade","Venice Community Center",9,"08:00","10:30","Packing",12,[5,6,7,11],
+        "Fill take-home breakfast bags with cereal, oats and shelf-stable milk. Supplies provided."),
+      shift("d6","Neighborhood Drop-Off","Bayview Library",12,"11:00","13:30","Collecting",6,[2,3,4,5,10,11],
+        "Receive donations in the courtyard and record the number of bags collected."),
+      shift("d7","School Pantry Restock","Venice High School",-3,"09:00","11:30","Sorting",8,[0,3,6,7,8,9],"Sort pantry items by category."),
+      shift("d8","Family Meal Kits","Seaside Food Pantry",-10,"14:00","16:00","Packing",10,[0,1,2,4,5,6,7,8],"Assemble meal kits for local families.")
+    ];
+    return {version:1,demo:true,current:"v0",people,drives};
+  }
+  return {roles,days,at,offset,byTime,validDate,started,ended,duration,booking,spots,personError,
+    driveError,signupError,rankedMatches,report,validate,blank,samples};
+})();
+
+/* Local account rules and permissions. The signed-in ID lives in memory.
+   No cloud accounts, remote API, password recovery service or saved sessions. */
+const Accounts = (() => {
+  const utf8 = new TextEncoder();
+  const emailKey = email => email.trim().toLowerCase();
+  const roles = ["volunteer", "manager"];
+  const roleName = role => role === "manager" ? "Nonprofit manager" : "Volunteer";
+  const isManager = user => user?.role === "manager";
+  const emailOK = value => typeof value === "string" && value.length <= 120 &&
+    /^[^@\s.]+(?:\.[^@\s.]+)*@[^@\s.]+(?:\.[^@\s.]+)+$/.test(value);
+  const nameOK = value => typeof value === "string" && value.length <= 55 &&
+    /\p{L}/u.test(value) && value.trim() === value && !/[\x00-\x1f]/.test(value);
+  const same = (a,b) => emailKey(a) === emailKey(b);
+  const fresh = () => ({...Planner.blank(), schema:2, accounts:[]});
+  const firstManager = db => db.accounts.find(isManager);
+  const canBackup = (db,user) => !!user && !db.demo && isManager(user) && firstManager(db)?.id === user.id;
+  const owns = (user,drive) => isManager(user) && drive?.owner === user.id;
+  const managed = (db,user) => ({drives: db.drives.filter(d => owns(user,d))});
+
+  // Walk-in records belong to their manager. Signed-in volunteers choose whether
+  // to appear in recruiting lists. A roster still needs contact information.
+  const recruitable = (p,user) => isManager(user) && (p.owner ? p.owner===user.id : p.discoverable);
+  const canSee = (db,user,p) => isManager(user) && (recruitable(p,user) ||
+    db.drives.some(d => owns(user,d) && Planner.booking(d,p.id)));
+  const canEdit = (user,p) => !!p && (isManager(user) ? p.owner===user.id :
+    user?.role==="volunteer" && user.id===p.id);
+  const pages = user => !user ? [] : isManager(user) ? ["organize","reports"] : ["browse","mine"];
+
+  // Store a unique salt and a derived password verifier. Web Crypto performs
+  // the expensive derivation asynchronously, keeping the interface responsive.
+  const random = size => crypto.getRandomValues(new Uint8Array(size));
+  function encode(bytes) {
+    const pieces=[];
+    for (let i=0; i<bytes.length; i+=8192)
+      pieces.push(String.fromCharCode(...bytes.subarray(i,i+8192)));
+    return btoa(pieces.join(""));
+  }
+  const decode = value => Uint8Array.from(atob(value), c=>c.charCodeAt(0));
+  async function derive(password,salt) {
+    const key = await crypto.subtle.importKey("raw",utf8.encode(password),"PBKDF2",false,["deriveBits"]);
+    const spec = {name:"PBKDF2",hash:"SHA-256",iterations:600000,salt};
+    return new Uint8Array(await crypto.subtle.deriveBits(spec,key,256));
+  }
+  async function credentials(password) {
+    const salt = random(16);
+    return {salt:encode(salt), verifier:encode(await derive(password,salt))};
+  }
+  function passwordError(password,confirmation) {
+    if (typeof password!=="string" || password.trim().length<8 || password.length>128)
+      return "Use 8 to 128 characters for your password.";
+    if (password!==confirmation) return "The passwords do not match.";
+    return "";
+  }
+  async function verify(account,password) {
+    if (!account?.verifier) return false;
+    return encode(await derive(password,decode(account.salt)))===account.verifier;
+  }
+  async function signIn(db,email,password) {
+    const account=db.accounts.find(a=>same(a.email,email));
+    if (!account || !await verify(account,password)) throw Error("Check your email and password on this device.");
+    return account;
+  }
+  function identityError(db,entry) {
+    if (!roles.includes(entry.role)) return "Choose a volunteer or nonprofit manager account.";
+    if (!nameOK(entry.name)) return "Enter your full name using at least one letter.";
+    if (!emailOK(entry.email)) return "Use an email address like maya@example.org.";
+    if (isManager(entry) && !nameOK(entry.organization)) return "Enter a nonprofit name.";
+    if ([...db.accounts,...db.people].some(p=>p.id!==entry.id && same(p.email,entry.email)))
+      return "That email is already in use. Sign in or ask your manager about an existing record.";
+    return "";
+  }
+  async function register(db,fields) {
+    const account={id:crypto.randomUUID(),role:fields.role,name:fields.name.trim(),
+      email:emailKey(fields.email),organization:fields.role==="manager"?fields.organization.trim():""};
+    const error=identityError(db,account)||passwordError(fields.password,fields.confirm);
+    if (error) throw Error(error);
+    Object.assign(account,await credentials(fields.password));
+    if (!isManager(account)) db.people.push({
+      id:account.id,name:account.name,email:account.email,roles:[...Planner.roles],
+      days:[0,1,2,3,4,5,6],from:"08:00",to:"18:00",saved:[],discoverable:fields.discoverable==="on"
+    });
+    db.accounts.push(account);
+    return account;
+  }
+  function demo() {
+    const db={...Planner.samples(),schema:2,accounts:[
+      {id:"v0",name:"Maya Chen",email:"maya.chen@example.org",role:"volunteer",organization:""},
+      {id:"m0",name:"Jamie Lee",email:"jamie.lee@example.org",role:"manager",organization:"Seaside Food Pantry"}
+    ],current:""};
+    for (const d of db.drives) d.owner="m0";
+    for (const p of db.people) {
+      if (p.id!=="v0") p.owner="m0";
+      p.discoverable=true;
+    }
+    return db;
+  }
+  // Validate identity links as well as the scheduling model before committing.
+  function validate(db,demoMode=false) {
+    const reject=()=>{ throw Error("Account or scheduling data is invalid."); };
+    if (db.schema!==2 || db.demo!==demoMode || !Array.isArray(db.accounts)) reject();
+    Planner.validate({...db,current:db.people[0]?.id||""});
+    const byId=new Map(db.accounts.map(a=>[a.id,a]));
+    if (byId.size!==db.accounts.length) reject();
+    for (const a of db.accounts) {
+      if (typeof a.id!=="string" || !/^[a-zA-Z0-9_-]{1,80}$/.test(a.id) || identityError(db,a)) reject();
+      if (!demoMode && (decode(a.salt).length!==16 || decode(a.verifier).length!==32)) reject();
+      if (!isManager(a) && !db.people.some(p=>p.id===a.id)) reject();
+    }
+    for (const p of db.people) {
+      const a=byId.get(p.id);
+      if (p.owner) {
+        if (a || !isManager(byId.get(p.owner))) reject();
+      } else if (a?.role!=="volunteer" || a.name!==p.name || a.email!==p.email || typeof p.discoverable!=="boolean") reject();
+    }
+    for (const d of db.drives) {
+      if (!isManager(byId.get(d.owner))) reject();
+      for (const r of d.roster) {
+        const p=db.people.find(x=>x.id===r.personId);
+        if (p.owner && p.owner!==d.owner) reject();
+      }
+    }
+    return db;
+  }
+
+  // A separate passphrase protects the portable archive, which includes all
+  // local accounts. No session or plaintext sign-in password is exported.
+  async function backupKey(passphrase,salt) {
+    const raw=await derive(passphrase,salt);
+    return crypto.subtle.importKey("raw",raw,"AES-GCM",false,["encrypt","decrypt"]);
+  }
+  async function seal(db,user,passphrase) {
+    if (!canBackup(db,user)) throw Error("Only the first local manager can back up this device.");
+    const salt=random(16),iv=random(12);
+    const key=await backupKey(passphrase,salt);
+    const plain=utf8.encode(JSON.stringify({...db,current:""}));
+    const bytes=await crypto.subtle.encrypt({name:"AES-GCM",iv},key,plain);
+    return JSON.stringify({format:"PantryPal-2",salt:encode(salt),iv:encode(iv),content:encode(new Uint8Array(bytes))});
+  }
+  async function unseal(raw,passphrase) {
+    const file=JSON.parse(raw);
+    if (file.format!=="PantryPal-2") throw Error("Unknown backup.");
+    const key=await backupKey(passphrase,decode(file.salt));
+    const bytes=await crypto.subtle.decrypt({name:"AES-GCM",iv:decode(file.iv)},key,decode(file.content));
+    return validate(JSON.parse(new TextDecoder().decode(bytes)));
+  }
+  return {fresh,demo,roleName,isManager,canBackup,owns,managed,recruitable,canSee,canEdit,pages,
+    passwordError,identityError,credentials,verify,signIn,register,validate,seal,unseal};
+})();
+
+/* Original inline vectors. All artwork scales with the page and works offline. */
+const Art=(()=>{
+  const paths={
+    compass:'<circle cx="12" cy="12" r="9.2"/><path d="M16.6 7.4 14 14l-6.6 2.6L10 10z"/>',
+    calendar:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4M8 15h2m4 0h2"/>',
+    organizer:'<rect x="5" y="5" width="14" height="16" rx="2"/><rect x="9" y="2.5" width="6" height="5" rx="1.5" fill="white"/><path d="M9 12h6m-6 4h5"/>',
+    report:'<path d="M4 20V10m7.5 10V4M19 20v-7" stroke-width="3.2"/>',
+    help:'<circle cx="12" cy="12" r="9.3"/><path d="M9.1 9a3 3 0 1 1 4.4 2.7c-1.2.6-1.5 1-1.5 2M12 17h.01" stroke-width="2"/>',
+    down:'<path d="m6 9 6 6 6-6"/>',arrow:'<path d="M4 12h16m-6-6 6 6-6 6"/>',back:'<path d="M20 12H4m6-6-6 6 6 6"/>',
+    search:'<circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/>',
+    time:'<circle cx="12" cy="12" r="9.3"/><path d="M12 6v6l4 2"/>',
+    pin:'<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/>',
+    bookmark:'<path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16l-6-4.3Z"/>',
+    spark:'<path d="M10 4c1 6 2.3 7.5 8 9-5.7 1.3-7 3-8 9-1.1-6-2.4-7.7-8-9 5.6-1.5 7-3 8-9Z"/><path d="M18 1v6m-3-3h6" stroke-width="2"/>',
+    users:'<circle cx="9" cy="8" r="3.2"/><path d="M2 20v-1a6 5 0 0 1 6-5h2a6 5 0 0 1 6 5v1m-1-15a3.2 3.2 0 0 1 0 6m3 3q4 1 4 6"/>',
+    close:'<path d="m6 6 12 12M18 6 6 18"/>',plus:'<path d="M12 4v16M4 12h16"/>',
+    download:'<path d="M12 3v12M7 10l5 5 5-5M4 15v5h16v-5"/>',
+    print:'<path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11.5h1"/>',
+    settings:'<path d="M3 7h5m4 0h9M3 17h9m4 0h5"/><circle cx="10" cy="7" r="2.5"/><circle cx="14" cy="17" r="2.5"/>',
+    heart:'<path d="M12 21 4 13C-2 6 6 0 12 6c6-6 14 0 8 7Z"/>'
+  };
+  function icon(type,size=19,filled=false) {
+    return `<svg class="icon" aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24"
+      fill="${filled?"currentColor":"none"}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+      stroke-linejoin="round">${paths[type]||'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/>'}</svg>`;
+  }
+  const g=(object,x,y,k=1,r=0)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${k})">${object}</g>`;
+  const svg=(w,h,content,css="")=>`<svg class="${css}" aria-hidden="true" viewBox="0 0 ${w} ${h}"
+    fill="none" stroke="#244b3c" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"
+    xmlns="http://www.w3.org/2000/svg">${content}</svg>`;
+  const shadow=(x,y,w,h)=>`<ellipse cx="${x}" cy="${y}" rx="${w}" ry="${h}" stroke="none" fill="#224938" opacity=".12"/>`;
+  const heart=(color="#ff8fa6")=>`<path d="M0 18C-6 14-25 2-20-10Q-14-23 0-12Q13-24 20-10C26 2 6 15 0 18Z" fill="${color}"/>`;
+  const star='<path d="M0-12Q1-2 10 0Q1 2 0 12Q-1 2-10 0Q-1-2 0-12Z" fill="#ffda72"/>';
+  const leaf='<path d="M0 0Q-28-27 2-54Q26-22 0 0" fill="#70bd6d"/><path d="M0 1V-35M0-14l-8-10m8 4 7-10" stroke-width="2"/>';
+  const greens=g(leaf,0,0,1,-33)+g(leaf,0,0,1.25,1)+g(leaf,0,0,1,35);
+  const apple=`<path d="M0-21Q-27-35-29-7C-31 8-18 34 0 26C20 34 31 7 29-8Q25-33 0-21Z" fill="#ff7976"/>
+    <path fill="#e85253" stroke="none" d="M-4 25Q23 16 22-20Q35-9 21 15Q11 30-4 25"/>
+    <path d="M-1-17Q1-30-8-39"/><path d="M0-25Q2-42 21-39Q17-22 0-25Z" fill="#6db867"/>
+    <path d="M-19-6q0-5 6-8" stroke="#ffded1" stroke-width="4"/>`;
+  const bread=`<rect x="-17" y="-73" width="34" height="146" rx="17" fill="#ffce7c"/>
+    <path d="M-2-70Q14-71 14-54V54Q12 68 0 70Q7 63 6 45V-47Q7-65-2-70" stroke="none" fill="#ef9e53"/>
+    <path d="m-16-40 18-10m-18 31L2-29M-16 3 2-7M-16 25 2 15M-16 47 2 37" stroke="#a46236" stroke-width="3"/>`;
+  function tin(color,symbol) {
+    return `<path d="M-27-32H27V31Q0 40-27 31Z" fill="${color}"/>
+      <path d="M13-30h12v60l-12 3Z" fill="#123" opacity=".1" stroke="none"/>
+      <path d="M-28 26Q0 34 28 26v7Q0 41-28 33ZM-28-33h56v7Q0-18-28-26Z" fill="#fff8e5"/>
+      <ellipse cx="0" cy="-34" rx="28" ry="6.5" fill="#fffdf0"/>
+      <ellipse cx="0" cy="-34" rx="16" ry="2" stroke-width="1.6" fill="#bcd0cc"/>`+g(symbol,0,2,.75);
+  }
+  const carrot=`<path fill="#63b46a" d="M-6-28Q-31-53-19-56Q-15-59-7-48Q-11-70 0-70Q9-71 7-49Q16-63 22-55Q27-47 6-28"/>
+    <path d="M-20-22Q-21-36 0-36Q21-35 19-21L5 37Q0 48-6 37Z" fill="#ff9b52"/>
+    <path d="m-19-16 12 2m22 9L4-4M-11 9l8 2" stroke="#bc5322"/>`;
+  const crate=`<path d="M-74-37H74L69 35Q69 41 63 41H-63Q-69 41-69 35Z" fill="#efb878"/>
+    <path d="M-74-35h34l-2 76h-21q-6 0-6-6Z" fill="#d59256"/>
+    <path d="M-40-35H74v70q0 6-6 6H-42Z" fill="#ffd39c"/>
+    <path d="M-40-36h114l-12 21H-51Z" fill="#e7a867" stroke="none"/>
+    <path d="M-40-38H74l13 19H-28ZM-40-38H-74l-14 18h35Z" fill="#ffe0b4"/>
+    <path d="M-61 3h10M-61 9h7" stroke-width="2.3"/>`+g(heart(),16,10,.99,-5);
+  const carton=`<path fill="#f7fcfa" d="M-25-26l15-19h26l9 19v63h-50Z"/>
+    <path fill="#90c8f8" d="M-25-26h50v62h-50Z"/><path fill="#fff5d7" d="M-25-26h16v62h-16Z"/>
+    <path d="M-10-45l1 19m-16 0h50M-10-45v-7h26v7Z" fill="#fff"/>`+g(heart("white"),8,4,.55);
+  const tote=g(greens,13,0,.82,14)+g(bread,-21,-5,.83,-18)+g(apple,9,-9,.81)
+    +`<path d="M-51-14H47L56 49Q56 56 48 56H-48Q-55 56-55 49Z" fill="#fff6da"/>
+    <path d="M-49-12l10 11-3 53h-9Z" fill="#f1cc97" stroke="none"/>
+    <path d="M-25-7V6c0 34 49 34 49 0V-7" stroke-width="5"/>`+g(heart(),0,31,.77);
+  const produce=g(greens,-27,2,.93,-18)+g(carrot,22,6,.94,26)+g(apple,-6,-4,.87)
+    +`<path d="M-61 7H61L50 46Q49 48 46 48H-46Q-50 48-51 44Z" fill="#edac68"/>
+    <rect x="-62" y="5" width="124" height="12" rx="4" fill="#ffd391"/>
+    <path d="M-55 32H55M-37 17l4 31m70-31-4 31"/>`+g(heart("#ffe9e4"),0,28,.57);
+  const truck=`<path d="M20-20h29q5 0 7 4L77 8v29H20Z" fill="#86c39a"/>
+    <rect x="-74" y="-47" width="100" height="84" rx="9" fill="#fff6de"/>
+    <path d="M38-9h11l15 19H38Z" fill="#bfe7ff"/><path d="M38 18h6M-85-22h-10m10 17h-19m19 17h-8"/>
+    <g fill="#33574b"><circle cx="-43" cy="36" r="15"/><circle cx="48" cy="36" r="15"/></g>
+    <g fill="#fff"><circle cx="-43" cy="36" r="7"/><circle cx="48" cy="36" r="7"/></g>`+g(heart(),-23,-5,1.22,-8);
+  const scenes=[
+    g(tote,148,79,.94,-4)+g(apple,208,108,.66,12),
+    g(tin("#fff3c2",apple),128,82,1.15,-10)+g(tin("#ff9ba6",heart("#fff4e2")),186,88,1.1,9),
+    g(produce,145,81,1.07)+g(apple,207,112,.66,10),
+    g(truck,157,74,.96),g(carton,122,84,.98,-8)+g(tote,177,83,.82,6),
+    g(greens,170,109,1.43,18)+g(tin("#a1caf4",heart("#fff7ce")),132,87,1.16,-8)+g(apple,180,104,.82)
+  ];
+  function card(i) {
+    return svg(300,150,shadow(154,131,83,6)+g(star,65,89,.72,6)+g(star,229,43,.77,-8)
+      +g(heart(),81,31,.42,-19)+g(heart("#fff8f0"),243,85,.33,15)+scenes[i],"cardArt");
+  }
+  function brand() {
+    return svg(50,52,g(leaf,24,22,.37,-42)+g(leaf,25,20,.44,43)+
+      '<path d="M6 18h38l3 24q1 6-5 6H8q-6 0-5-6Z" fill="#8ad6a2"/>'+g(heart("#fff9e9"),25,33,.55));
+  }
+  function banner() {
+    const cloud='<path fill="#fffefa" stroke="none" d="M0 0Q0-18 22-17Q29-53 60-39Q72-35 76-20Q97-25 100 0Z"/>';
+    const bush='<path stroke="none" fill="#94d5a2" d="M-72 0Q-83-30-46-34Q-40-80 0-80Q48-82 46-38Q79-33 74 0Z"/>';
+    const hills=`<g stroke="none"><path fill="#c2eace" d="M0 216Q85 128 233 142Q386 157 455 80Q519 28 593 66V216Z"/>
+      <path fill="#afe2bb" d="M100 216Q226 136 434 138Q516 138 601 103V216Z"/></g>`;
+    return svg(580,210,hills+g(cloud,90,80,.66)+g(cloud,385,63,.79)+g(cloud,506,99,.43)
+      +g(bush,540,211,1.03)+g(bush,92,215,.62)+g(greens,530,219,1.37,-15)
+      +g(leaf,483,218,1,-31)+g(greens,145,217,.95,-25)
+      +shadow(318,193,158,11)+g(bread,244,97,1.15,-24)+g(greens,354,113,1.48,14)+g(carton,287,90,1.1,-8)
+      +g(carrot,395,107,1.11,35)+g(apple,323,94,1.08,5)+g(tin("#9ac9ff",heart("#fff1c7")),365,108,.9,14)
+      +g(crate,316,149,1.23)+g(apple,211,165,1.02,-12)+g(tin("#FFABA6",heart("#fff9e3")),425,158,.97,8)
+      +g(star,146,112,.94,-8)+g(star,476,86,.96,12)+g(star,322,26,.68)
+      +g(heart(),169,51,.64,-17)+g(heart(),498,132,.56,17)
+      +'<path d="M242 29l-2-11m9 14 7-10m-52 75-14-6m13 16-9 3" stroke-width="3"/>',"bannerArt");
+  }
+  return {icon,brand,card,banner};
+})();
+
+/* Repeatable self-checks use isolated sample records. No access to storage. */
+function checkPlanner(P) {
+  const results=[];
+  function test(label,pass) { results.push({label,pass:Boolean(pass)}); }
+  const now=new Date(2027,0,5,12), data=P.samples(now);
+  const [first,second,third,booked,preferred,full,old]=data.drives;
+  const maya=data.people[0], drives=data.drives;
+  const upcoming={...first,id:"new",roster:[],title:"Extra shift"};
+  const invalid=record=>{try {P.validate(record,now);return false;} catch {return true;}};
+  test("Valid sample backup",!invalid(data));
+  test("Empty project",!invalid(P.blank()));
+  test("Invalid email format",P.personError({...maya,email:"A@B"},data.people));
+  test("Duplicate email ignoring case",P.personError({...maya,id:"new",email:maya.email.toUpperCase()},data.people));
+  test("Invalid day on calendar",!P.validDate("2027-02-29")&&P.validDate("2028-02-29"));
+  test("Earlier end rejected",P.driveError({...first,end:"08:00"},drives,true,now));
+  test("Booked capacity protected",P.driveError({...first,capacity:2},drives,true,now));
+  test("Whole spots only",P.driveError({...first,capacity:12.5},drives,true,now));
+  test("Open spot available",!P.signupError(first,maya.id,drives,now));
+  test("Duplicate signup blocked",P.signupError(booked,maya.id,drives,now));
+  test("Full shift blocked",P.signupError(full,maya.id,drives,now));
+  test("Past signup blocked",P.signupError(old,maya.id,drives,now));
+  test("Overlapping shift blocked",P.signupError({...upcoming,date:booked.date,start:"14:00",end:"16:00"},maya.id,drives,now));
+  test("Back-to-back shifts allowed",!P.signupError({...upcoming,date:booked.date,start:"14:00",end:"15:00"},maya.id,drives,now));
+  test("Edit cannot double-book",P.driveError({...booked,date:first.date,start:"09:30",end:"10:30"},drives,true,now));
+  const list=P.rankedMatches(drives,[maya],drives,now).map(m=>m.drive.id);
+  test("Preferred role then staffing need",list.join(",")===[preferred,first,third,second].map(d=>d.id).join(","));
+  test("Availability includes the full shift",!P.rankedMatches([first],[{...maya,to:"10:30"}],drives,now).length);
+  test("Organizer matches skip existing volunteers",P.rankedMatches([first],data.people,drives,now).every(m=>!P.booking(first,m.person.id)));
+  const {total,people}=P.report(data,{},now);
+  test("Total confirmed hours",total.minutes===1590&&people.reduce((s,p)=>s+p.minutes,0)===1590);
+  test("Open spots exclude past drives",total.open===23);
+  test("Confirmed attendance",total.present===12&&total.absent===2);
+  test("Future bookings earn zero hours",P.report(data,{from:P.offset(0,now)},now).total.minutes===0);
+  test("Date and role filter",P.report(data,{from:old.date,to:old.date,role:"Sorting"},now).total.minutes===750);
+  test("Duplicate or unknown roster IDs rejected",invalid({...data,drives:[{...first,roster:[...first.roster,first.roster[0]]}]})
+    && invalid({...data,drives:[{...first,roster:[{personId:"missing",status:"pending"}]}]}));
+  test("No future attendance in backups",invalid({...data,drives:[{...first,roster:[{personId:maya.id,status:"present"}]}]}));
+  test("Unmarked shifts earn zero hours",P.report({drives:[{...old,roster:[{personId:maya.id,status:"pending"}]}]}, {},now).total.minutes===0);
+  return results;
+}
+
+/* PantryPal • interface controller
+   Each page draws from the same local records. Strings entered by people
+   are escaped before insertion into HTML. The model handles scheduling. */
+(() => {
+  "use strict";
+  const P = Planner, {icon} = Art;
+  const $ = selector => document.querySelector(selector);
+  const main = $("#main"), modal = $("#modal");
+  const key = "pantrypal.accounts.v2";
+  const pages = {browse:"Find drives",mine:"My shifts",organize:"Organizer",reports:"Reports"};
+  const symbols = {browse:"compass",mine:"calendar",organize:"organizer",reports:"report"};
+  const text = value => String(value).replace(/[&<>"']/g, ch =>
+    ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+  const token = () => crypto.randomUUID?.() || "id"+Date.now()+Math.random().toString(36).slice(2);
+  const person = id => data.people.find(p=>p.id===id);
+  const current = () => person(data.current);
+  const driveById = id => data.drives.find(d=>d.id===id);
+  const initials = name => name.split(/\s+/).slice(0,2).map(part=>[...part][0]).join("").toUpperCase();
+  const fmt = (d,opts) => P.at(d).toLocaleDateString("en-US",opts);
+  const dateLabel = d => fmt(d,{weekday:"short",month:"short",day:"numeric",year:"numeric"});
+  const timeLabel = time => P.at("2026-01-01",time).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"});
+  const times = d => timeLabel(d.start)+" – "+timeLabel(d.end);
+  const hours = minutes => Number((minutes/60).toFixed(2));
+  const plural = (count,word) => count+" "+word+(count===1?"":"s");
+  const avatar = p => `<span class="avatar" aria-hidden="true">${p?text(initials(p.name)):icon("plus",17)}</span>`;
+  const tag = (label,color="") => `<span class="tag ${color}">${text(label)}</span>`;
+  const errorBox = '<p class="error" role="alert"></p>';
+  const button = (action,label,css="outline",id="",symbol="") =>
+    `<button type="button" data-do="${action}" data-id="${id}" class="${css}">${symbol?icon(symbol,17):""}${text(label)}</button>`;
+  const options = (list,value) => list.map(item=>{
+    const [id,label] = Array.isArray(item)?item:[item,item];
+    return `<option value="${text(id)}" ${id===value?"selected":""}>${text(label)}</option>`;
+  }).join("");
+  const field = (label,name,value="",type="text",extra="") =>
+    `<label>${label}<input name="${name}" type="${type}" value="${text(value)}" ${extra}></label>`;
+  const select = (label,name,items,value="") => `<label>${label}<select name="${name}">${options(items,value)}</select></label>`;
+  const filter = (name,label,symbol,items,value) => `<label class="control">${icon(symbol,17)}
+    <select id="${name}" aria-label="${label}">${options(items,value)}</select>${icon("down",16)}</label>`;
+  const search = (id,label,value="") => `<label class="control">${icon("search",18)}
+    <input id="${id}" type="search" aria-label="${label}" value="${text(value)}" placeholder="${label}"></label>`;
+  const tabs = (action,list,active) => `<div class="tabs">${Object.entries(list).map(([id,label]) =>
+    `<button data-do="${action}" data-id="${id}" aria-pressed="${active===id}">${label}</button>`).join("")}</div>`;
+  const bar = d => `<span class="track" role="img" aria-label="${d.roster.length} of ${d.capacity} spots filled">
+    <i style="width:${100*d.roster.length/d.capacity}%"></i></span>`;
+  const empty = (title,hint,action="") => `<div class="empty">${icon("heart",29)}<h3>${text(title)}</h3>
+    <p>${text(hint)}</p>${action}</div>`;
+  const heading = (title,detail,buttons="") => `<div class="between pageHead"><div><h1>${text(title)}</h1>
+    <p>${text(detail)}</p></div><div class="row">${buttons}</div></div>`;
+  function table(labels,rows,caption) {
+    return `<div class="tablebox" tabindex="0" role="region" aria-label="${text(caption)}">
+      <table><thead><tr>${labels.map(s=>`<th scope="col">${s}</th>`).join("")}</tr></thead>
+      <tbody>${rows.map(row=>`<tr>${row.map(cell=>`<td>${cell}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  }
+
+  // Saved data has no active identity. A reload or sign out returns to sign in.
+  const A=Accounts;
+  let data=A.fresh(), sample=null, user=null, lastSaved=null, locked=false, busy=false;
+  const manager=()=>A.isManager(user);
+  const myDrives=()=>A.managed(data,user).drives;
+  function warning(message="") {
+    $("#warning").hidden=!message;
+    $("#warning").textContent=message;
+  }
+  function loadLocal() {
+    warning();
+    locked=false;
+    try {
+      lastSaved=localStorage.getItem(key);
+      data=lastSaved===null ? A.fresh() : A.validate(JSON.parse(lastSaved));
+      data.current="";
+    } catch {
+      locked=true;
+      data=A.fresh();
+      warning("Local storage is unavailable or invalid. Existing records are untouched. Open a normal browser window or try a demo.");
+    }
+  }
+  function persist(next) {
+    A.validate(next,data.demo);
+    if (data.demo) { sample=next; return; }
+    if (locked) throw Error("Local saving is unavailable. Reload or try a demo.");
+    const raw=JSON.stringify({...next,current:""});
+    let previous;
+    try { previous=localStorage.getItem(key); }
+    catch { throw Error("Browser storage is disabled. Turn on local storage and reopen the file."); }
+    if (previous!==lastSaved) throw Error("Records changed in another window. Reload and sign in again.");
+    try { localStorage.setItem(key,raw); }
+    catch { throw Error("Could not save. Check browser storage space and permissions."); }
+    lastSaved=raw;
+  }
+  function enter(db,account) {
+    if (modal.open) closeDialog();
+    data=db;
+    user=account;
+    data.current=manager()?"":user.id;
+    personalTab=adminTab="upcoming";
+    adminSearch="";
+    browse={role:"",when:"",q:""};
+    filters={from:"",to:"",role:"",id:""};
+    group="drives";
+    warning();
+    go(manager()?"organize":"browse");
+  }
+  function signOut() {
+    if (modal.open) closeDialog();
+    modal.innerHTML="";
+    onDialogInput=onConfirm=onSubmit=returnFocus=null;
+    user=null;
+    $("#notice").textContent="";
+    loadLocal();
+    renderAuth();
+    window.scrollTo(0,0);
+    main.focus({preventScroll:true});
+  }
+  function tryDemo(role) {
+    sample??=A.demo();
+    enter(sample,sample.accounts.find(a=>a.role===role));
+  }
+  function renderAuth(create=false) {
+    document.title=(create?"Create account":"Sign in")+" • PantryPal";
+    $("#top").innerHTML=`<div class="brand line">${Art.brand()}PantryPal</div>
+      <div class="row">${button("help","Help","link","","help")}</div>`;
+    $("#foot").className="wrap between";
+    $("#foot").innerHTML=`<span class="line">${icon("offline",17)} Local to this browser</span>
+      <div class="row">${!locked && !data.accounts.length?button("restore","Restore backup","link"):""}${button("docs","Project guide","link")}</div>`;
+    main.innerHTML=`<section class="welcome">
+      <div class="welcomeArt"><div><h1>Food drives start<br>with people.</h1>
+        <p>Find a shift that fits your day or bring a team together to help your community.</p></div>${Art.banner()}</div>
+      <div class="gate">
+        <h2>${create?"Create an account":"Welcome back"}</h2>
+        <p class="muted">${create?"Choose how you’ll use PantryPal on this laptop.":"Sign in to your local PantryPal account."}</p>
+        <form class="stack" id="authForm" data-mode="${create?"create":"login"}">
+          ${create?`<fieldset><legend>Account type</legend><div class="choice">
+            <label><input type="radio" name="role" value="volunteer" checked><span>${icon("heart",17)} Volunteer</span></label>
+            <label><input type="radio" name="role" value="manager"><span>${icon("organizer",17)} Nonprofit manager</span></label>
+          </div></fieldset>
+          <div id="orgRow" hidden>${field("Nonprofit name","organization","","text",'maxlength="55" autocomplete="organization"')}</div>
+          ${field("Full name","name","","text",'required maxlength="55" autocomplete="name"')}`:""}
+          ${field("Email","email","","email",'required maxlength="120" autocomplete="username" placeholder="you@example.org"')}
+          ${field("Password","password","","password",'required maxlength="128" autocomplete="'+(create?"new":"current")+'-password" placeholder="'+(create?"At least 8 characters":"Your password")+'"')}
+          ${create?`${field("Confirm password","confirm","","password",'required maxlength="128" autocomplete="new-password"')}
+             <label class="check consent" id="consentRow"><input type="checkbox" name="discoverable">Let local managers find me by name, email and availability for open shifts.</label>
+             <small>Use a unique practice password. Accounts stay in this browser and have no email reset.</small>`:""}
+          ${errorBox}
+          <button type="submit" class="btn">${create?"Create account":"Sign in"} ${icon("arrow",17)}</button>
+        </form>
+        <div class="gateSwitch">${create?"Already registered?":"New to PantryPal?"} ${button(create?"login":"signup",create?"Sign in":"Create account","link")}</div>
+        ${create?"":`<div class="tryDemo"><b>Try a demo</b><small>Fictional records · resets on reload</small>
+          <div class="pair">${button("demoVolunteer","Volunteer","outline","","heart")}${button("demoManager","Nonprofit manager","outline","","organizer")}</div></div>`}
+      </div></section>`;
+  }
+  function chooseRole(form) {
+    const nonprofit=form.elements.role.value==="manager";
+    $("#orgRow").hidden=!nonprofit;
+    form.elements.organization.required=nonprofit;
+    $("#consentRow").hidden=nonprofit;
+    form.elements.discoverable.disabled=nonprofit;
+  }
+  async function authenticate(form) {
+    if (locked) return fail("Could not open local records. Try a demo or reopen the file in a normal browser window.");
+    if (!globalThis.crypto?.subtle) return fail("Use a current browser with Web Crypto enabled or try a demo.");
+    const fields=Object.fromEntries(new FormData(form));
+    if (form.dataset.mode==="create") {
+      const draft=structuredClone(data);
+      const created=await A.register(draft,fields);
+      persist(draft);
+      enter(draft,created);
+      if (!manager()) editPerson(created.id);
+      else toast("Your nonprofit manager account is ready.");
+    } else {
+      const account=await A.signIn(data,fields.email,fields.password);
+      enter(data,account);
+    }
+  }
+  function accountMenu() {
+    show("My account",`<div class="stack"><div class="row">${avatar(user)}<div class="wrapText"><h3>${text(user.name)}</h3>
+      <small>${text(user.email)}</small></div></div><div class="tags">${tag(A.roleName(user.role))}${data.demo?tag("Demo","blue"):""}</div>
+      ${manager()?`<p>${text(user.organization)}</p>`:""}
+      ${manager()?button("editManager","Edit manager profile"):button("editPerson","Edit profile & availability","outline",user.id)}
+      ${data.demo?button("otherDemo",manager()?"Switch to volunteer demo":"Switch to manager demo"):button("password","Change password")}
+      ${button("settings","Data & settings","outline","","settings")}${button("logout","Sign out","btn")}</div>`);
+  }
+  function managerProfile() {
+    show("Edit manager profile",`<form class="stack">
+      ${field("Full name","name",user.name,"text",'required maxlength="55"')}
+      ${field("Nonprofit name","organization",user.organization,"text",'required maxlength="55"')}
+      ${field("Email","email",user.email,"email",'required maxlength="120"')}
+      ${errorBox}<button class="btn" type="submit">Save changes</button></form>`);
+    onSubmit=values=>{
+      const profile={...user,name:values.get("name").trim(),email:values.get("email").trim().toLowerCase(),
+        organization:values.get("organization").trim()};
+      const error=A.identityError(data,profile);
+      if (error) return fail(error);
+      change(draft=>Object.assign(draft.accounts.find(a=>a.id===user.id),profile),"Manager profile updated.");
+    };
+  }
+  function changePassword() {
+    show("Change password",`<form class="stack">
+      ${field("Current password","old","","password",'required autocomplete="current-password"')}
+      ${field("New password","password","","password",'required maxlength="128" autocomplete="new-password"')}
+      ${field("Confirm new password","confirm","","password",'required maxlength="128" autocomplete="new-password"')}
+      ${errorBox}<button type="submit" class="btn">Update password</button></form>`);
+    onSubmit=async values=>{
+      const error=A.passwordError(values.get("password"),values.get("confirm"));
+      if (error) return fail(error);
+      if (!await A.verify(user,values.get("old"))) return fail("Current password is incorrect.");
+      const updated=await A.credentials(values.get("password"));
+      change(draft=>Object.assign(draft.accounts.find(a=>a.id===user.id),updated),"Password changed.");
+    };
+  }
+  function settings() {
+    show("Data & settings",`<div class="stack">
+      ${data.demo?`<p class="info">Demo changes last until you reload. Switch demo roles here or sign out to return to your own records.</p>
+        ${button("otherDemo",manager()?"Switch to volunteer demo":"Switch to manager demo")}
+        ${button("resetDemo","Restart demo","outline")}`:`<p class="info">Accounts, signups and reports stay in this browser and file location. Use only on a trusted laptop. Clearing browser storage can remove all records.</p>
+        ${A.canBackup(data,user)?`<p>As the first local manager, you can export a password-protected backup of this entire device. Keep it private.</p>${button("backup","Create backup","btn","","download")}`:
+        "<p>The first nonprofit manager on this device can back up the workspace.</p>"}`}
+        ${button("docs","Project guide & source","link")}</div>`);
+  }
+  function archive(restore) {
+    show(restore?"Restore a backup":"Create a backup",`<form class="stack">
+      <p>${restore?"Choose a PantryPal 2 backup. Restoring is available only before the first account is created.":"Choose a separate passphrase. The backup contains all accounts, rosters and password verifiers on this device."}</p>
+      ${restore?'<label>Backup file<input type="file" name="archive" accept=".json" required></label>':""}
+      ${field("Backup passphrase","pass","","password",'required maxlength="128" autocomplete="off"')}
+      ${restore?"":field("Confirm passphrase","confirm","","password",'required autocomplete="off"')}
+      ${errorBox}<button class="btn" type="submit">${restore?"Restore and sign in":"Download backup"}</button></form>`);
+    onSubmit=async values=>{
+      const pass=values.get("pass");
+      if (restore) {
+        if (data.accounts.length || user || locked) return fail("Only an empty workspace can restore records.");
+        const file=values.get("archive");
+        if (file.size>10000000) return fail("Choose a backup smaller than 10 MB.");
+        let restored;
+        try { restored=await A.unseal(await file.text(),pass); }
+        catch { return fail("Check the backup file and passphrase. No changes were saved."); }
+        persist(restored);
+        signOut();
+        toast("Backup restored. Sign in with your original account.");
+      } else {
+        const error=A.passwordError(pass,values.get("confirm"));
+        if (error) return fail(error);
+        const archiveText=await A.seal(data,user,pass);
+        download("PantryPal-Backup-"+P.offset(0)+".json",archiveText,"application/json");
+        closeDialog();
+      }
+    };
+  }
+
+  let page="browse",personalTab="upcoming",adminTab="upcoming",adminSearch="";
+  let browse={q:"",role:"",when:""};
+  let filters={from:"",to:"",role:"",id:""};
+  let group="drives",toastTimer,onSubmit,onDialogInput,onConfirm,returnFocus;
+  function toast(message) {
+    clearTimeout(toastTimer);
+    $("#notice").textContent=message;
+    toastTimer=setTimeout(()=>{ $("#notice").textContent=""; },3300);
+  }
+  function fail(message) {
+    const box=modal.open?modal.querySelector(".error"):$("#main .error");
+    if (box) { box.textContent=message; box.scrollIntoView({block:"nearest"}); }
+    else toast(message);
+  }
+  function closeDialog() {
+    if (modal.open) modal.close();
+    if (returnFocus?.isConnected) returnFocus.focus({preventScroll:true});
+    else main.focus({preventScroll:true});
+  }
+  function show(title,body,wide=false) {
+    if (!modal.open) returnFocus=document.activeElement;
+    onSubmit=onDialogInput=onConfirm=null;
+    modal.className=wide?"wide":"";
+    modal.innerHTML=`<div class="line title"><h2 id="modalTitle" tabindex="-1">${text(title)}</h2>
+      <button class="round" data-do="close" aria-label="Close dialog">${icon("close")}</button></div>${body}`;
+    if (!modal.open) modal.showModal();
+    modal.scrollTop=0;
+    $("#modalTitle").focus({preventScroll:true});
+  }
+  function confirmChange(title,detail,label,callback) {
+    show(title,`<p>${text(detail)}</p>${errorBox}<div class="actions">${button("close","Keep records")}
+      ${button("confirm",label,"danger")}</div>`);
+    onConfirm=callback;
+  }
+  // Work on a copy. A failed operation leaves the original records intact.
+  function change(fn,message,after) {
+    const draft=JSON.parse(JSON.stringify(data));
+    fn(draft);
+    try { persist(draft); }
+    catch (e) { return fail(e.message); }
+    data=draft;
+    user=data.accounts.find(a=>a.id===user.id);
+    const target=modal.open?returnFocus:document.activeElement;
+    if (!after && modal.open) closeDialog();
+    render();
+    if (after) after();
+    else {
+      const el=[...document.querySelectorAll("main button,header button")].find(b=>
+        b.dataset.do===target?.dataset?.do && b.dataset.id===target?.dataset?.id);
+      (el||main).focus({preventScroll:true});
+      if (message) toast(message);
+    }
+  }
+  function render() {
+    const p=user;
+    $("#top").innerHTML=`<button class="brand" data-do="go" data-id="${A.pages(user)[0]}" aria-label="PantryPal home">${Art.brand()}PantryPal</button>
+      <nav aria-label="Main">${A.pages(user).map(k=>`<button class="navItem" data-do="go" data-id="${k}"
+        ${page===k?'aria-current="page"':""}>${icon(symbols[k])}${pages[k]}</button>`).join("")}</nav>
+      <div id="tools" class="line"><button class="round" data-do="help" aria-label="Help and questions" title="Help">${icon("help",23)}</button>
+      <button class="account" data-do="profiles" aria-label="Account for ${text(user.name)}">
+      ${avatar(p)}<span class="who"><span class="cut">${text(p.name)}</span><small>${A.roleName(p.role)}</small></span>${icon("down",16)}</button></div>`;
+    $("#foot").className="wrap between";
+    $("#foot").innerHTML=`<span class="line">${icon("offline",16)}${data.demo?"Demo · reload to reset":"Saved on this device"}
+      ${data.demo?button("otherDemo",manager()?"Try volunteer demo":"Try manager demo","link"):""}</span><div class="row">${button("appFile","Download app","link","","download")}${button("help","Help & FAQ","link")}
+      ${button("settings","Data & settings","link","","settings")}${button("logout","Sign out","link")}</div>`;
+    ({browse:renderBrowse,mine:renderPersonal,organize:renderAdmin,reports:renderReports})[page]();
+    document.title=pages[page]+" • PantryPal";
+  }
+  function go(next) {
+    if (!A.pages(user).includes(next)) return;
+    if (modal.open) closeDialog();
+    page=next;
+    render();
+    main.focus({preventScroll:true});
+    window.scrollTo(0,0);
+  }
+
+  // A card represents one role at one food drive.
+  function card(d) {
+    const p=current(),entry=P.booking(d,data.current),saved=p?.saved.includes(d.id);
+    const i=d.id==="d5"?4:d.id==="d6"?5:P.roles.indexOf(d.role);
+    const remaining=P.spots(d);
+    const label=P.ended(d)?({present:hours(P.duration(d))+" hr served",absent:"Absent",pending:"Unmarked"})[entry?.status]||"Ended"
+      :P.started(d)?"In progress":entry?"Signed up":remaining?plural(remaining,"spot")+" left":"Full";
+    return `<article class="card"><div class="cover c${i}">${Art.card(i)}
+      <time class="dateTile" datetime="${d.date}" aria-label="${dateLabel(d.date)}">
+        <span>${fmt(d.date,{month:"short"}).toUpperCase()}</span><b>${P.at(d.date).getDate()}</b></time>
+      <button class="round save" data-do="save" data-id="${d.id}" aria-pressed="${!!saved}"
+        aria-label="Save ${text(d.title)}" title="${saved?"Remove from saved":"Save shift"}">${icon("bookmark",18,saved)}</button>
+      </div><div class="cardBody"><h3>${text(d.title)}</h3><div class="meta">
+        <div class="line">${icon("pin",17)}<span>${text(d.place)}</span></div>
+        <div class="line">${icon("time",17)}<span>${fmt(d.date,{weekday:"short"})} · ${times(d)}</span></div>
+        <div class="line">${icon("users",17)}${d.role}</div>
+      </div><div class="cardBottom"><div class="capacity">${label}${bar(d)}</div>
+        <button class="btn" data-do="detail" data-id="${d.id}" aria-label="View shift for ${text(d.title)}">View shift ${icon("arrow",16)}</button>
+      </div></div></article>`;
+  }
+  function renderBrowse() {
+    main.innerHTML=`<section class="hero"><div class="intro"><h1>Find a food drive</h1>
+      <p>Discover volunteer shifts that fit your schedule.</p>
+      ${button("match","Match me","btn","","spark")}</div>${Art.banner()}</section>
+      <div class="browseBar"><h2 class="line">Upcoming drives <span class="count" id="resultCount" aria-live="polite"></span></h2>
+      <div class="filters">${search("query","Search drives or locations",browse.q)}
+        ${filter("role","Filter by role","users",[["","All roles"],...P.roles],browse.role)}
+        ${filter("when","Filter by date","calendar",[["","Any date"],["today","Today"],["week","Next 7 days"],["weekend","Weekends"],["month","Next 30 days"]],browse.when)}
+      </div></div><div class="grid" id="cards"></div>`;
+    showResults();
+  }
+  function showResults() {
+    const query=browse.q.trim().toLowerCase();
+    const list=data.drives.filter(d=>!P.started(d) && (!browse.role || d.role===browse.role)
+      && (d.title+" "+d.place+" "+d.role).toLowerCase().includes(query)
+      && (!browse.when || (browse.when==="weekend"?[0,6].includes(P.at(d.date).getDay()):
+        d.date<=P.offset({today:0,week:6,month:29}[browse.when])))).sort(P.byTime);
+    $("#resultCount").textContent=list.length;
+    $("#cards").innerHTML=list.length?list.map(card).join(""):
+      query||browse.role||browse.when?empty("No drives match","Try a different search, role or date.",button("clearSearch","Clear filters")):
+      empty("No upcoming drives","A nonprofit manager can create a drive in this same browser. To see examples, sign out and choose a demo.",button("logout","Sign out"));
+  }
+  function renderPersonal() {
+    const p=current();
+    const history=P.report(data,{}).people.find(v=>v.id===p.id);
+    const list=data.drives.filter(d=>personalTab==="saved"?p.saved.includes(d.id):
+      P.booking(d,p.id) && (personalTab==="past"?P.ended(d):!P.ended(d))).sort(P.byTime);
+    if (personalTab==="past") list.reverse();
+    main.innerHTML=heading("My shifts",p.name+" · "+hours(history?.minutes||0)+" verified service hours",
+      button("editPerson","Edit profile","outline",p.id,"settings"))+
+      `<div class="toolbar">${tabs("myTab",{upcoming:"Upcoming",saved:"Saved",past:"History"},personalTab)}</div>
+      <div class="grid">${list.length?list.map(card).join(""):empty("Nothing here yet",{
+        upcoming:"Choose a drive to reserve a spot.",saved:"Use the bookmark on a drive to save it here.",
+        past:"Completed shifts will appear here. Organizers verify attendance."}[personalTab],button("go","Find drives","btn","browse"))}</div>`;
+  }
+  function details(id) {
+    const d=driveById(id),p=current(),entry=P.booking(d,data.current);
+    const host=data.accounts.find(a=>a.id===d.owner);
+    const error=P.signupError(d,data.current,data.drives);
+    let action="";
+    if (entry&&P.ended(d)) action=tag(entry.status==="present"?hours(P.duration(d))+" service hours verified":entry.status==="absent"?"Absent":"Awaiting attendance");
+    else if (P.started(d)) action=tag(P.ended(d)?"Shift ended":"Shift in progress");
+    else if (entry) action=tag("Signed up")+" "+button("cancelShift","Cancel signup","danger",id);
+    else if (error) action=`<p class="info">${text(error)}</p>`;
+    else action=button("join","Sign up","btn",id,"plus");
+    show(d.title,`<div class="stack"><p class="muted">Hosted by ${text(host.organization)}</p><div class="tags">${tag(d.role,"blue")}${tag(hours(P.duration(d))+" hours")}</div>
+      <div class="meta"><div class="line">${icon("calendar")}${dateLabel(d.date)}</div>
+      <div class="line">${icon("time")}${times(d)}</div>
+      <div class="line">${icon("pin")}<span>${text(d.place)}</span></div></div>
+      ${d.notes?`<p>${text(d.notes)}</p>`:""}
+      <div class="stack"><b>${d.roster.length} of ${d.capacity} spots filled</b>${bar(d)}</div>
+      ${p?`<p class="muted">Volunteer · ${text(p.name)}</p>${!entry && !error?`<small>Signing up shares your name and email with the manager of this drive.</small>`:""}`:""}${errorBox}
+      </div><div class="actions">${action}</div>`);
+  }
+  function join(id,personId,admin=false) {
+    if (!personId) return;
+    const drive=driveById(id);
+    const error=P.signupError(drive,personId,data.drives);
+    if (error) return fail(error);
+    change(draft=>draft.drives.find(d=>d.id===id).roster.push({personId,status:"pending"}),
+      "Signed up for "+drive.title+". View it in My shifts.",admin?()=>roster(id):null);
+  }
+  function removeSignup(id,personId,admin=false) {
+    const d=driveById(id);
+    confirmChange("Cancel signup?",person(personId).name+" will give up a spot at "+d.title+".","Cancel signup",()=>{
+      if (P.started(d)) return fail("This shift has already started.");
+      change(draft=>{
+        const target=draft.drives.find(x=>x.id===id);
+        target.roster=target.roster.filter(r=>r.personId!==personId);
+      },"Signup canceled. The spot is open again.",admin?()=>roster(id):null);
+    });
+  }
+  function matches() {
+    const p=current();
+    if (!p) return;
+    const list=P.rankedMatches(data.drives,[p],data.drives);
+    show("Your shift matches",`<div class="stack">
+      <p>${text(p.name)} · ${p.roles.join(", ")}<br><small>${p.days.length===7?"Every day":p.days.map(i=>P.days[i]).join(", ")} · ${timeLabel(p.from)} – ${timeLabel(p.to)}</small></p>
+      <p class="info">All results fit your availability and avoid scheduling conflicts. Preferred roles come first, followed by drives with the highest share of open spots.</p>
+      <div class="stack list">${list.map(({drive:d,favorite})=>`<div class="box between">
+        <div class="item"><b>${text(d.title)}</b><small>${dateLabel(d.date)} · ${times(d)}</small>
+        <small>${d.role} · ${favorite?"Preferred role":"Other role"} · ${P.spots(d)}/${d.capacity} open</small></div>
+        ${button("detail","View shift","btn compact",d.id)}</div>`).join("")||
+        empty("No available matches","Try widening your hours or choosing another day.")}</div>
+        <div>${button("preferences","Edit preferences","link",p.id,"settings")}</div></div>`,true);
+  }
+
+
+  function checks(legend,name,items,selected) {
+    return `<fieldset><legend>${legend}</legend><div class="checks">${items.map((label,i)=>{
+      const value=name==="days"?i:label;
+      return `<label class="check"><input type="checkbox" name="${name}" value="${value}"
+        ${selected.includes(value)?"checked":""}>${label}</label>`;
+    }).join("")}</div></fieldset>`;
+  }
+  function editPerson(id="",next="") {
+    const p=person(id)||{name:"",email:"",from:"08:00",to:"18:00",days:[0,1,2,3,4,5,6],roles:[...P.roles],saved:[]};
+    show(!manager()?"Your availability":id?"Edit volunteer":"Add volunteer",`<form class="stack">
+      ${field("Name","name",p.name,"text",'required maxlength="55" autocomplete="off"')}
+      ${field("Email","email",p.email,"email",'required maxlength="120" autocomplete="off"')}
+      ${checks("Preferred roles","roles",P.roles,p.roles)}
+      ${checks("Available days","days",P.days,p.days)}
+      <div class="pair">${field("Available from","from",p.from,"time","required")}${field("Until","to",p.to,"time","required")}</div>
+      <small>Preferences guide shift recommendations.</small>
+      ${manager()?'<small>This record is for a walk-in volunteer without a login. Use a separate email from an existing account.</small>':
+        `<label class="check consent"><input type="checkbox" name="discoverable" ${p.discoverable?"checked":""}>Let local managers find me by name, email and availability for open shifts.</label>`}
+      ${errorBox}<div class="between">${id&&page==="organize"?button("deletePerson","Remove","danger",id):button("close","Cancel")}
+      <button class="btn" type="submit">${id?"Save changes":"Add volunteer"}</button></div></form>`,true);
+    onSubmit=values=>{
+      const updated={...p,id:id||token(),name:values.get("name").trim(),email:values.get("email").trim().toLowerCase(),
+        owner:manager()?user.id:"",discoverable:!manager() && values.has("discoverable"),
+        roles:values.getAll("roles"),days:values.getAll("days").map(Number),from:values.get("from"),to:values.get("to")};
+      const error=P.personError(updated,data.people);
+      if (error) return fail(error);
+      if (data.accounts.some(a=>a.id!==updated.id && a.email===updated.email))
+        return fail("That email is already linked to an account.");
+      change(draft=>{
+        if (id) draft.people[draft.people.findIndex(x=>x.id===id)]=updated;
+        else draft.people.push(updated);
+        if (!manager()) {
+          const account=draft.accounts.find(a=>a.id===user.id);
+          account.name=updated.name;
+          account.email=updated.email;
+        }
+      },"Volunteer saved.",next==="match"?matches:null);
+    };
+  }
+  function deletePerson(id) {
+    if (data.drives.some(d=>P.booking(d,id))) return fail("This profile has a service record. Keep it for reporting or remove upcoming signups first.");
+    confirmChange("Remove volunteer?",person(id).name+" and their bookmarks will be removed.","Remove volunteer",()=>{
+      change(draft=>{
+        draft.people=draft.people.filter(p=>p.id!==id);
+      },"Volunteer removed.");
+    });
+  }
+
+  // The drive editor rechecks existing rosters after a time or capacity edit.
+  function renderAdmin() {
+    const people=adminTab==="people";
+    main.innerHTML=heading("Organizer",user.organization+" · Manage your drives, volunteers and attendance.",
+      people?button("addAdmin","Add volunteer","btn","","plus"):button("newDrive","Create drive","btn","","plus"))+
+      `<div class="between toolbar">${tabs("adminTab",{upcoming:"Upcoming",past:"Past drives",people:"Volunteers"},adminTab)}
+      ${search("adminSearch",people?"Search volunteers":"Search drives",adminSearch)}</div><div id="records"></div>`;
+    adminRows();
+  }
+  function adminRows() {
+    const q=adminSearch.trim().toLowerCase();
+    if (adminTab==="people") {
+      const people=data.people.filter(p=>A.canSee(data,user,p) && (p.name+" "+p.email).toLowerCase().includes(q)).sort((a,b)=>a.name.localeCompare(b.name));
+      const totals=P.report(A.managed(data,user),{}).people;
+      $("#records").innerHTML=people.length?table(["Volunteer","Interests","Availability","Hours","Profile"],people.map(p=>[
+        `<strong>${text(p.name)}</strong><small>${text(p.email)}</small>`,p.roles.join(", "),
+        `${p.days.length===7?"Every day":p.days.map(i=>P.days[i]).join(", ")}<small>${timeLabel(p.from)} – ${timeLabel(p.to)}</small>`,
+        hours(totals.find(t=>t.id===p.id)?.minutes||0),A.canEdit(user,p)?button("editPerson","Edit","outline",p.id):tag("Account","blue")
+      ]),"Volunteer directory"):empty("No volunteers found",q?"Try another name or email.":"Add a volunteer to start matching.");
+      return;
+    }
+    const past=adminTab==="past";
+    const drives=myDrives().filter(d=>P.ended(d)===past && (d.title+" "+d.place+" "+d.role).toLowerCase().includes(q)).sort(P.byTime);
+    if (past) drives.reverse();
+    $("#records").innerHTML=drives.length?table(["Food drive","Date and time","Role",past?"Attendance":"Signups","Manage"],drives.map(d=>[
+      `<strong>${text(d.title)}</strong><small>${text(d.place)}</small>`,
+      `${dateLabel(d.date)}<small>${times(d)}</small>`,tag(d.role,"blue"),
+      past?`${d.roster.filter(r=>r.status==="present").length} attended<small>${d.roster.filter(r=>r.status==="pending").length} unmarked</small>`:
+        `${d.roster.length} / ${d.capacity}${bar(d)}`,
+      `<div class="row">${button("roster",past?"Attendance":"Roster","btn",d.id)}
+        ${!P.started(d)?button("editDrive","Edit","outline",d.id):""}</div>`
+    ]),"Food drives"):empty("No drives found",q?"Try a different name, role or location.":past?"Finished shifts will appear here.":"Create a food drive to open signups.");
+  }
+  function editDrive(id="") {
+    const d=driveById(id)||{title:"",place:"",date:P.offset(1),start:"09:00",end:"11:00",capacity:10,role:P.roles[0],notes:"",roster:[]};
+    if (id && P.started(d)) return toast("A shift that has started cannot be edited.");
+    show(id?"Edit food drive":"Create food drive",`<form class="stack">
+      ${field("Drive name","title",d.title,"text",'required maxlength="60"')}
+      ${field("Location","place",d.place,"text",'required maxlength="85"')}
+      <div class="pair">${field("Date","date",d.date,"date",'required min="'+P.offset(0)+'"')}
+        ${select("Role","role",P.roles,d.role)}</div>
+      <div class="pair">${field("Start","start",d.start,"time","required")}${field("End","end",d.end,"time","required")}</div>
+      ${field("Volunteer capacity","capacity",d.capacity,"number",'required min="1" max="500" step="1"')}
+      ${field("Instructions (optional)","notes",d.notes,"text",'maxlength="300" placeholder="Where to meet and what to do"')}
+      ${id&&d.roster.length?'<small>Tell signed-up volunteers about changes. This app does not send messages.</small>':""}
+      ${errorBox}<div class="between">${id?button("deleteDrive","Delete drive","danger",id):button("close","Cancel")}
+      <button class="btn" type="submit">${id?"Save changes":"Create drive"}</button></div></form>`,true);
+    onSubmit=values=>{
+      const updated={...d,id:id||token(),...Object.fromEntries(values),owner:user.id,capacity:Number(values.get("capacity"))};
+      for (const k of ["title","place","notes"]) updated[k]=updated[k].trim();
+      if (id && P.started(d)) return fail("This shift has already started.");
+      const error=P.driveError(updated,data.drives);
+      if (error) return fail(error);
+      adminTab="upcoming"; adminSearch=""; browse={q:"",role:"",when:""};
+      change(draft=>{
+        if (id) draft.drives[draft.drives.findIndex(x=>x.id===id)]=updated;
+        else draft.drives.push(updated);
+      },id?"Drive updated.":"Drive created. Signups are open.");
+    };
+  }
+  function deleteDrive(id) {
+    const d=driveById(id);
+    confirmChange("Delete this drive?",d.title+" and "+plural(d.roster.length,"signup")+" will be removed. Notify volunteers separately.","Delete drive",()=>{
+      if (P.started(d)) return fail("This drive already started.");
+      if (filters.id===id) filters.id="";
+      change(draft=>{
+        draft.drives=draft.drives.filter(x=>x.id!==id);
+        draft.people.forEach(p=>p.saved=p.saved.filter(x=>x!==id));
+      },"Drive deleted.");
+    });
+  }
+  function roster(id) {
+    const d=driveById(id),past=P.ended(d),started=P.started(d);
+    const rows=d.roster.map(entry=>{
+      const p=person(entry.personId);
+      return `<div class="box between"><div class="item"><b>${text(p.name)}</b><small>${text(p.email)}</small></div>
+        ${past?`<select class="status" name="${p.id}" aria-label="Attendance for ${text(p.name)}">
+          ${options([["pending","Unmarked"],["present","Attended"],["absent","Absent"]],entry.status)}</select>`:
+        started?tag("In progress"):`<button type="button" class="link" data-do="removeSignup" data-id="${id}" data-person="${p.id}">Remove</button>`}</div>`;
+    }).join("");
+    show(d.title,`<div class="stack"><p>${dateLabel(d.date)} · ${times(d)}<br><small>${text(d.place)} · ${d.role}</small></p>
+      <div class="between"><h3>${d.roster.length} of ${d.capacity} signed up</h3>
+      ${!started&&P.spots(d)?`<div class="row">${button("invite","Download invite","link",id,"download")}${button("recruit","Find volunteers","btn",id,"spark")}</div>`:""}</div>
+      ${bar(d)}${past?'<p class="info">Only Attended adds the full shift to service hours. Save after marking attendance.</p>':
+      started?'<p class="info">This shift is underway. Open Past drives after it ends to verify attendance.</p>':""}
+      <form class="stack list">${rows||'<p class="muted">No signups on this roster.</p>'}${errorBox}
+      <div class="actions">${button("close","Close")}${past&&rows?'<button class="btn" type="submit">Save attendance</button>':""}</div></form></div>`,true);
+    if (past) onSubmit=values=>change(draft=>{
+      draft.drives.find(x=>x.id===id).roster.forEach(r=>r.status=values.get(r.personId));
+    },"Attendance saved. Service hours updated.");
+  }
+  function recruit(id) {
+    const d=driveById(id);
+    const pool=data.people.filter(p=>A.recruitable(p,user));
+    const matches=P.rankedMatches([d],pool,data.drives);
+    const candidates=matches.concat(pool.filter(p=>!P.signupError(d,p.id,data.drives)
+      && !matches.some(m=>m.person.id===p.id)).map(p=>({person:p,other:true})));
+    show("Find volunteers",`<div class="stack"><h3>${text(d.title)} · ${plural(P.spots(d),"spot")} left</h3>
+      <p class="info">Matches fit the entire shift. Volunteers already signed up or booked elsewhere are excluded. Get their agreement before adding them.</p>
+      ${search("candidate","Search by name or email")}
+      <div id="suggestions" class="stack list"></div>${errorBox}<div>${button("roster","Back to roster","link",id,"back")}</div></div>`,true);
+    function list(q="") {
+      $("#suggestions").innerHTML=candidates.filter(({person:p})=>(p.name+" "+p.email).toLowerCase().includes(q.trim().toLowerCase()))
+        .map(({person:p,favorite,other})=>`<div class="box between"><div class="item"><b>${text(p.name)}</b>
+        <small>${text(p.email)}</small></div>${other?tag("Outside availability","pink"):tag(favorite?"Role + time match":"Time match",favorite?"":"blue")}
+        <button class="outline compact" data-do="assign" data-id="${id}" data-person="${p.id}">Add</button></div>`).join("")
+        ||'<p class="muted">No eligible volunteers found. Add profiles in Organizer → Volunteers or download an invite from the roster.</p>';
+    }
+    list();
+    onDialogInput=event=>list(event.target.value);
+  }
+  function assign(id,pid) {
+    const d=driveById(id), p=person(pid);
+    show("Confirm volunteer",`<div class="stack"><p>Add <b>${text(p.name)}</b> to <b>${text(d.title)}</b>?</p>
+      <p>${dateLabel(d.date)} · ${times(d)}</p>${!P.rankedMatches([d],[p],data.drives).length?
+      '<p class="warning">This is outside the volunteer’s usual availability.</p>':""}
+      <p>Confirm the volunteer agreed to this shift. No email will be sent.</p>${errorBox}</div>
+      <div class="actions">${button("recruit","Back","outline",id)}
+        <button class="btn" data-do="confirmed" data-id="${id}" data-person="${pid}">Confirm signup</button></div>`);
+  }
+  function invitation(id) {
+    const d=driveById(id);
+    const lines=[d.title,user.organization,"Food drive volunteers needed","",dateLabel(d.date)+" · "+times(d),d.place,d.role+" · "+plural(P.spots(d),"spot")+" open",d.notes,
+      "","To request a spot, email "+user.email+" with your name. Wait for confirmation."];
+    download("PantryPal-Invitation.txt",lines.join("\n"),"text/plain");
+  }
+
+
+  // Screen, print and CSV all use the same filtered model, so totals agree.
+  function renderReports() {
+    main.innerHTML=heading("Participation reports",user.organization+" · Staffing, attendance and verified hours.",
+      button("csv","Export CSV","outline","","download")+button("print","Print report","btn","","print"))+
+      `<form class="panel row reportControl" id="reportFilters">${field("From","from",filters.from,"date")}
+      ${field("Through","to",filters.to,"date")}${select("Role","role",[["","All roles"],...P.roles],filters.role)}
+      ${select("Drive","id",[["","All drives"],...myDrives().sort(P.byTime).map(d=>[d.id,d.title+" · "+d.date])],filters.id)}
+      ${button("resetFilters","Reset","outline")}</form><div class="between toolbar">
+      ${tabs("group",{drives:"By drive",people:"By volunteer"},group)}</div><div id="results" class="stack" aria-live="polite"></div>`;
+    updateReport();
+  }
+  function reportData() {
+    const {rows,people,total}=P.report(A.managed(data,user),filters);
+    const peopleView=group==="people";
+    const headings=peopleView?["Volunteer","Signups","Attended","Absent","Unmarked","Hours"]:
+      ["Drive","Date","Role","Capacity","Signups","Open","Attended","Absent","Unmarked","Hours"];
+    const metrics=r=>[r.present,r.absent,r.pending,hours(r.minutes)];
+    const values=peopleView?people.map(r=>[person(r.id).name,r.signed,...metrics(r)]).sort((a,b)=>a[0].localeCompare(b[0])):
+      rows.map(r=>[r.drive.title,r.drive.date,r.drive.role,r.capacity,r.signed,r.open,...metrics(r)]);
+    const filterLabel=[peopleView?"By volunteer":"By drive",filters.from?"From "+filters.from:"Any start",
+      filters.to?"Through "+filters.to:"Any end",filters.role||"All roles",driveById(filters.id)?.title||"All drives"].join(" · ");
+    return {headings,values,total,filterLabel,people};
+  }
+  function validFilters() {
+    return (!filters.from||P.validDate(filters.from)) && (!filters.to||P.validDate(filters.to))
+      && !(filters.from && filters.to && filters.from>filters.to) && $("#reportFilters").checkValidity();
+  }
+  function updateReport() {
+    if (!validFilters()) {
+      $("#results").innerHTML='<p class="warning" role="alert">Choose valid dates with the end on or after the start.</p>';
+      return;
+    }
+    const {total:t,values,headings,filterLabel,people}=reportData();
+    const marked=t.present+t.absent;
+    const rate=marked?Math.round(100*t.present/marked)+"%":"—";
+    const stats=[["Volunteers",people.length],["Open spots",t.open],["Attendance",rate],["Service hours",hours(t.minutes)]];
+    $("#results").innerHTML=`<p class="printOnly">PantryPal · ${text(filterLabel)} · Printed ${P.offset(0)}</p>
+      <div class="stats">${stats.map(([label,n])=>`<div class="stat">${label}<strong>${n}</strong></div>`).join("")}</div>
+      <p class="printNote">${plural(t.signed,"signup")} · ${t.present} attended · ${t.absent} absent · ${t.pending} awaiting attendance</p>
+      ${values.length?table(headings,values.map(row=>row.map(text)),"Participation"):
+        empty("No matching records","Change the filters or select another grouping.")}
+      <p class="printNote">Attendance counts marked records only. Open spots are future vacancies. Each attended shift earns its scheduled hours. Volunteers are counted once per selection.</p>`;
+  }
+  function download(filename,content,mime) {
+    const url=URL.createObjectURL(new Blob([content],{type:mime+";charset=utf-8"}));
+    const link=document.createElement("a");
+    link.href=url;
+    link.download=filename;
+    (modal.open?modal:document.body).append(link);
+    link.click();
+    link.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),10000);
+  }
+  function csvCell(value) {
+    // Escape delimiters and guard cells that a spreadsheet might treat as formulas.
+    let s=String(value);
+    if (/^\s*[=+\-@]/.test(s)) s="'"+s;
+    return '"'+s.replaceAll('"','""')+'"';
+  }
+  function csv() {
+    if (!validFilters()) return updateReport();
+    const {headings,values}=reportData();
+    if (!values.length) return toast("Choose filters with at least one result.");
+    const rows=[headings,...values].map(row=>row.map(csvCell).join(","));
+    download("PantryPal-"+group+"-"+P.offset(0)+".csv","\uFEFF"+rows.join("\r\n"),"text/csv");
+  }
+  function help() {
+    const faqs=[
+      ["How do I sign up for a drive?","Create or sign in to a Volunteer account. Open Find drives, choose View shift and select Sign up. A bookmark saves a drive without taking a spot."],
+      ["How do I change or cancel a signup?","Open My shifts, choose View shift, then Cancel signup. Confirm before the shift starts to reopen the spot. To change shifts, cancel the first and sign up for the other."],
+      ["How does Match me work?","It excludes full, booked, conflicting and started shifts. It checks your available days and hours, then puts your favorite roles first. Drives with more unfilled spots as a share of capacity get priority. Change your profile to refine matches."],
+      ["How do I recruit volunteers?","Sign in as a nonprofit manager. In Organizer, create a drive for each role and time. Open Roster, then Find volunteers. Confirm the person agrees before adding them. Download invite gives you text to share yourself. The app sends no messages."],
+      ["Where do I record attendance and hours?","Once a shift ends, use Organizer → Past drives → Attendance. Mark each person Attended or Absent and save. Only Attended earns the full scheduled time. Unmarked entries are excluded from the attendance rate."],
+      ["How can I analyze participation?","Choose Reports and filter by drive, date range or role. Switch between drives and volunteers. Export a CSV for a spreadsheet or print the report to paper or PDF."],
+      ["How do I create or switch accounts?","Select Create account and choose Volunteer or Nonprofit manager. Each email can register once. Open your name at the top right to edit your account or sign out. Sign in again to switch users."],
+      ["Where are my drives?","Use the same file, browser profile and computer as your manager. New accounts start with a shared local workspace. Each manager sees only their own drives. The volunteer and manager demos share separate fictional records until you reload."],
+      ["Who sees my information?","Managers see volunteers who opt into recruiting or join one of their drives. Local browser data can still be inspected by anyone with access to the device. Use practice passwords and fictional data on a trusted laptop."],
+      ["How do I save or move data?","The first manager can export an encrypted backup in Data & settings. In an empty copy, use Restore backup on the sign-in page. The HTML itself has no account data. There is no email recovery."],
+      ["What accessibility features are available?","Use Tab and Shift+Tab to move, Enter or Space to choose, and Escape to dismiss a dialog. Keyboard focus is outlined. Text identifies statuses alongside color. Use browser zoom to enlarge the layout."]
+    ];
+    show("Help & FAQ",`<div class="stack"><p>PantryPal helps a food pantry coordinate volunteers on one laptop, from the first signup to the service report.</p>
+      ${search("helpSearch","Search help")}<div id="faq"></div>
+      <div class="between">${user?button("settings","Data & settings","link","","settings"):""}${button("docs","Read project guide","link")}</div></div>`,true);
+    function list(q="") {
+      $("#faq").innerHTML=faqs.filter(pair=>pair.join(" ").toLowerCase().includes(q.toLowerCase().trim()))
+        .map(([question,answer])=>`<details><summary>${text(question)}</summary><p>${text(answer)}</p></details>`).join("")||
+        "<p>Try searching for signup, roster, match, attendance or reports.</p>";
+    }
+    list();
+    onDialogInput=e=>list(e.target.value);
+  }
+  function docs() {
+    show("Project guide & source",`<div class="stack"><p>The offline app contains its source and a README. Save a clean copy to share without your volunteer records.</p>
+      <div class="row">${button("appFile","Download app","btn","","download")}${button("readme","README.txt","outline","","download")}${button("runChecks","Run checks")}</div>
+      <div class="readme">${text($("#guide").textContent.trim())}</div></div>`,true);
+  }
+  function runChecks() {
+    const results=checkPlanner(P);
+    const passed=results.filter(r=>r.pass).length;
+    show("Scheduling checks",`<div class="stack"><div class="info" role="status"><b>${passed} of ${results.length} passed</b>
+       <p>These checks use temporary sample records. Your data is unchanged.</p></div>
+       ${results.map(r=>`<div class="between">${text(r.label)} ${r.pass?tag("Passed"):tag("Failed","pink")}</div>`).join("")}
+       <div>${button("docs","Back to guide","link","","back")}</div></div>`,true);
+  }
+  function appFile() {
+    // Rebuild from static resources only. Never include rendered profiles or rosters.
+    const html="<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"+
+      "<title>PantryPal</title><style id=\"style\">"+$("#style").textContent+"</style></head><body>"+
+      $("#layout").outerHTML+$("#guide").outerHTML+$("#program").outerHTML+"</body></html>";
+    download("PantryPal.html",html,"text/html");
+  }
+
+  // Signed-out users can open the guide and demos. A fresh session is
+  // required for all profile edits and scheduling actions.
+  const shared={
+    close:closeDialog,help,docs,appFile,runChecks,
+    readme:()=>download("README.txt",$("#guide").textContent.trim(),"text/plain")
+  };
+  const publicActions={
+    login:()=>renderAuth(false),signup:()=>renderAuth(true),
+    demoManager:()=>tryDemo("manager"),demoVolunteer:()=>tryDemo("volunteer"),
+    restore:()=>{if (!data.accounts.length && !locked) archive(true);}
+  };
+  const common={
+    go,settings,profiles:accountMenu,logout:signOut,confirm:()=>onConfirm?.(),
+    password:()=>{if (!data.demo) changePassword();},
+    otherDemo:()=>{if(data.demo) tryDemo(manager()?"volunteer":"manager");},
+    resetDemo:()=>{if(data.demo) confirmChange("Restart demo?","Only the fictional records will reset.","Restart demo",()=>{
+      const role=user.role;
+      sample=A.demo();
+      tryDemo(role);
+    });},
+    editPerson:id=>{if(A.canEdit(user,person(id)))editPerson(id);}
+  };
+  const volunteerActions={
+    match:matches,detail:details,preferences:()=>editPerson(user.id,"match"),
+    join:id=>join(id,user.id),cancelShift:id=>removeSignup(id,user.id),
+    save:id=>{
+      if (!driveById(id)) return;
+      const saved=current().saved.includes(id);
+      change(draft=>{
+        const p=draft.people.find(x=>x.id===user.id);
+        p.saved=saved?p.saved.filter(v=>v!==id):[...p.saved,id];
+      },saved?"Removed from saved shifts.":"Saved to My shifts.");
+    },
+    myTab:id=>{personalTab=id;renderPersonal();},
+    clearSearch:()=>{browse={q:"",role:"",when:""};renderBrowse();}
+  };
+  const managerActions={
+    editManager:managerProfile,backup:()=>{if(A.canBackup(data,user))archive(false);},
+    newDrive:()=>editDrive(),addAdmin:()=>editPerson(),csv,
+    print:()=>{ if (validFilters()) window.print(); else updateReport(); },
+    deletePerson:id=>{if(A.canEdit(user,person(id)))deletePerson(id);},
+    adminTab:id=>{adminTab=id;adminSearch="";renderAdmin();},
+    group:id=>{group=id;renderReports();},
+    resetFilters:()=>{filters={from:"",to:"",role:"",id:""};renderReports();}
+  };
+  const ownedActions={
+    roster,recruit,invite:invitation,editDrive,deleteDrive,
+    assign:(id,pid)=>{if(A.recruitable(person(pid),user))assign(id,pid);},
+    confirmed:(id,pid)=>{if(A.recruitable(person(pid),user))join(id,pid,true);},
+    removeSignup:(id,pid)=>{if(P.booking(driveById(id),pid))removeSignup(id,pid,true);}
+  };
+  function dispatch(action,id,pid) {
+    if (Object.hasOwn(shared,action)) return shared[action]();
+    if (!user) {
+      if (Object.hasOwn(publicActions,action)) publicActions[action]();
+      return;
+    }
+    if (Object.hasOwn(common,action)) return common[action](id);
+    if (manager()) {
+      if (Object.hasOwn(ownedActions,action) && A.owns(user,driveById(id)))
+        return ownedActions[action](id,pid);
+      if (Object.hasOwn(managerActions,action)) return managerActions[action](id);
+    } else if (Object.hasOwn(volunteerActions,action)) volunteerActions[action](id);
+  }
+  document.addEventListener("click",event=>{
+    const b=event.target.closest("button[data-do]");
+    if (!b || b.disabled || busy) return;
+    const {do:action,id,person:pid}=b.dataset;
+    dispatch(action,id,pid);
+    if (["myTab","adminTab","group"].includes(action))
+      main.querySelector('button[aria-pressed=true][data-do="'+action+'"]')?.focus({preventScroll:true});
+  });
+  // Await credential and backup operations before accepting a second click.
+  async function submit(event) {
+    event.preventDefault();
+    if (busy) return;
+    const form=event.target;
+    const btn=form.querySelector('[type="submit"]');
+    if (!btn) return;
+    busy=true;
+    btn.disabled=true;
+    form.setAttribute("aria-busy","true");
+    try {
+      if (form.id==="authForm") await authenticate(form);
+      else if (modal.open) await onSubmit?.(new FormData(form));
+    } catch (e) {
+      fail(e instanceof TypeError || e instanceof DOMException ?
+        "Unable to complete the action. Use a current browser with local storage and Web Crypto enabled." : e.message);
+    } finally {
+      busy=false;
+      btn.disabled=false;
+      form.removeAttribute("aria-busy");
+    }
+  }
+  modal.addEventListener("cancel",e=>{if(busy)e.preventDefault();});
+  modal.addEventListener("submit",submit);
+  modal.addEventListener("input",event=>onDialogInput?.(event));
+  main.addEventListener("submit",submit);
+  main.addEventListener("change",e=>{
+    if(e.target.name==="role" && e.target.form?.id==="authForm") chooseRole(e.target.form);
+  });
+  main.addEventListener("input",event=>{
+    if (!user) return;
+    const {id,value}=event.target;
+    if (id==="query" || id==="role" || id==="when") {
+      browse[id==="query"?"q":id]=value;
+      showResults();
+    } else if (id==="adminSearch") {
+      adminSearch=value;adminRows();
+    } else if (event.target.closest("#reportFilters")) {
+      filters=Object.fromEntries(new FormData($("#reportFilters")));
+      updateReport();
+    }
+  });
+  window.addEventListener("storage",event=>{
+    if (!data.demo && (event.key===key || event.key===null)) {
+      signOut();
+      toast("Records changed in another window. Please sign in again.");
+    }
+  });
+  signOut();
+})();
+</script>
+</body>
+</html>
