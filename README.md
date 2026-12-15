@@ -180,7 +180,6 @@ The tests also check account registration, invalid logins, manager ownership, re
 
 - Future Business Leaders of America. *Coding & Programming, 2026–2027 Competitive Events Guidelines*. August 2026, pp. 1–9. Project topic and rating criteria.
 - [Venice Local](https://github.com/lovetify/Venice-Local). Reference for the account experience and README organization.
-- [OpenAI ChatGPT (Codex)](https://chatgpt.com/), December 2026. Generated the initial prototype and assisted with the local accounts, interface, matching and reporting code, illustrations, fictional records, tests, and documentation from the team's concept, requirements, and feedback.
 
 ### Image and Logo Credits
 
